@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Glossário da Economia – projeto acadêmico de extensão</title>
 <meta name="description" content="Educação econômica e financeira em linguagem simples, com foco em orçamento, dívidas e reserva de emergência: enciclopédia, glossário, simuladores, trilhas e quiz, com fontes oficiais. Projeto de extensão de estudantes de Ciências Econômicas da UFPB.">
 <meta property="og:title" content="Glossário da Economia – projeto acadêmico de extensão">
@@ -493,6 +493,36 @@ details.expansivel > div { padding: 0 1rem 1rem; }
   .sim-saidas { padding: 1rem; }
 }
 
+/* ---------- Navegação por seções ---------- */
+/* Barra de abas fixa no rodapé da tela (celular e tablet) */
+.barra-abas { display: none; }
+@media (max-width: 70rem) {
+  .barra-abas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: color-mix(in srgb, var(--papel) 94%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-top: 1px solid var(--linha); padding: .3rem .25rem calc(.3rem + env(safe-area-inset-bottom, 0px)); }
+  .barra-abas a, .barra-abas button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; min-height: 3.1rem; padding: .25rem .1rem; border: 0; border-radius: 12px; background: transparent; font: inherit; font-size: .7rem; font-weight: 600; line-height: 1.1; color: var(--tinta-3); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .barra-abas .ic { width: 1.45rem; height: 1.45rem; }
+  .barra-abas [aria-current="page"], .barra-abas .ativo, .barra-abas button[aria-expanded="true"] { color: var(--marca); background: var(--marca-suave); }
+  body { padding-bottom: calc(3.8rem + env(safe-area-inset-bottom, 0px)); }
+  .btn-menu { display: none !important; }
+  /* o desfoque do topo prendia o menu (position: fixed) dentro do próprio topo: no celular o menu abria vazio */
+  .topo { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--papel); }
+  .menu-principal { bottom: calc(3.8rem + env(safe-area-inset-bottom, 0px)); }
+  .toast { bottom: calc(4.8rem + env(safe-area-inset-bottom, 0px)); }
+}
+/* Índice "Nesta página": atalhos fixos para as partes de páginas longas */
+.nesta-pagina { position: sticky; top: var(--topo-altura, 6.4rem); z-index: 6; background: var(--papel); border-bottom: 1px solid var(--linha); margin: 1.25rem -1rem 0; padding: .55rem 1rem; display: flex; align-items: center; gap: .5rem; }
+.nesta-pagina > span { flex: none; font: 600 .68rem/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-3); }
+.nesta-pagina ol { list-style: none; margin: 0; padding: 0 0 .1rem; display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+.nesta-pagina ol::-webkit-scrollbar { display: none; }
+.nesta-pagina li { flex: none; }
+.nesta-pagina a { display: inline-block; white-space: nowrap; padding: .4rem .8rem; border: 1px solid var(--linha); border-radius: 999px; font-size: .84rem; font-weight: 550; color: var(--tinta-2); text-decoration: none; background: var(--superficie); }
+.nesta-pagina a:hover { border-color: var(--marca); color: var(--marca); }
+.nesta-pagina a.ativo { background: var(--marca); border-color: var(--marca); color: var(--marca-tinta); }
+[data-ancora] { scroll-margin-top: calc(var(--topo-altura, 6.4rem) + 4rem); }
+@media (max-width: 36rem) { .nesta-pagina > span { display: none; } }
+@media (max-width: 60rem) { .sobre-indice { display: none; } }
+@media (min-width: 60.01rem) { .pagina-sobre .nesta-pagina { display: none; } }
+@media print { .barra-abas, .nesta-pagina { display: none !important; } }
+
 /* ---------- Página institucional (Sobre) ---------- */
 .sobre-layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 3rem; align-items: start; }
 @media (max-width: 60rem) { .sobre-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
@@ -660,6 +690,14 @@ details.expansivel > div { padding: 0 1rem 1rem; }
     </div>
   </div>
 </footer>
+
+<nav class="barra-abas" id="barra-abas" aria-label="Navegação principal">
+  <a href="#/" data-aba="inicio"><svg class="ic"><use href="#i-casa"/></svg>Início</a>
+  <a href="#/glossario" data-aba="glossario"><svg class="ic"><use href="#i-az"/></svg>Glossário</a>
+  <a href="#/trilhas" data-aba="trilhas"><svg class="ic"><use href="#i-trilha"/></svg>Trilhas</a>
+  <a href="#/pesquisa" data-aba="pesquisa"><svg class="ic"><use href="#i-lupa-dados"/></svg>Pesquisa</a>
+  <button type="button" id="aba-mais" data-aba="mais" aria-controls="menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg>Mais</button>
+</nav>
 
 <script type="module">
 const __DADOS = {}; // vazio: o site lê data/*.json. scripts/montar_site_unico.py embute os dados para gerar um arquivo único.
@@ -2282,8 +2320,52 @@ function cartaoMembro(m, i) {
     m.link ? h('a', { href: m.link, target: '_blank', rel: 'noopener' }, 'Perfil profissional') : null);
 }
 
+// Índice "Nesta página": atalhos fixos (roláveis na horizontal) para as partes de uma página longa.
+// itens = [[id do elemento, rótulo curto]]; os elementos precisam existir no DOM depois de montados.
+function indicePagina(itens) {
+  const links = new Map();
+  const ol = h('ol', null, itens.map(([id, rotulo]) => {
+    const a = h('a', { href: '#' + id, onclick: (e) => { e.preventDefault(); irPara(id); } }, rotulo);
+    links.set(id, a);
+    return h('li', null, a);
+  }));
+  const nav = h('nav', { class: 'nesta-pagina', 'aria-label': 'Nesta página' }, h('span', null, 'Nesta página'), ol);
+  // rola até a parte, descontando o topo fixo e este índice; corrige no fim se a página mudou de altura no caminho
+  function irPara(id, tentativa = 0) {
+    const alvo = document.getElementById(id); if (!alvo) return;
+    const folga = (document.getElementById('topo')?.offsetHeight || 0) + nav.offsetHeight + 12;
+    const y = Math.max(0, alvo.getBoundingClientRect().top + scrollY - folga);
+    const suave = !matchMedia('(prefers-reduced-motion: reduce)').matches && tentativa === 0;
+    scrollTo({ top: y, behavior: suave ? 'smooth' : 'auto' });
+    marcar(id);
+    if (tentativa < 2) setTimeout(() => { const t = alvo.getBoundingClientRect().top - ((document.getElementById('topo')?.offsetHeight || 0) + nav.offsetHeight + 12); if (Math.abs(t) > 8) irPara(id, tentativa + 1); }, suave ? 700 : 120);
+  }
+  function marcar(id) {
+    links.forEach((a, k) => { a.classList.toggle('ativo', k === id); if (k === id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    const a = links.get(id);
+    if (a) ol.scrollTo({ left: a.offsetLeft - ol.clientWidth / 2 + a.clientWidth / 2 });
+  }
+  // destaca a última parte cujo topo já passou logo abaixo do topo fixo da página
+  nav.ativar = () => {
+    let pendente = false, atual = '';
+    const verificar = () => {
+      pendente = false;
+      if (!nav.isConnected) { removeEventListener('scroll', aoRolar); return; }
+      const limite = (document.getElementById('topo')?.offsetHeight || 0) + nav.offsetHeight + 40;
+      let id = itens[0][0];
+      for (const [k] of itens) { const el = document.getElementById(k); if (el && el.getBoundingClientRect().top <= limite) id = k; }
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = itens[itens.length - 1][0];
+      if (id !== atual) { atual = id; marcar(id); }
+    };
+    const aoRolar = () => { if (!pendente) { pendente = true; requestAnimationFrame(verificar); } };
+    addEventListener('scroll', aoRolar, { passive: true });
+    verificar();
+  };
+  return nav;
+}
+
 function bloco(id, n, titulo, ...filhos) {
-  return h('section', { class: 'bloco-sobre', id: 'sec-' + id, 'aria-labelledby': 'tit-' + id },
+  return h('section', { class: 'bloco-sobre', id: 'sec-' + id, 'data-ancora': '', 'aria-labelledby': 'tit-' + id },
     h('h2', { id: 'tit-' + id }, h('span', { class: 'num', 'aria-hidden': 'true' }, String(n).padStart(2, '0')), titulo), ...filhos);
 }
 
@@ -2402,12 +2484,15 @@ function paginaSobre(main, params = new URLSearchParams()) {
       h('p', null, 'O caminho sugerido é começar por uma ', h('a', { href: '#/trilhas' }, 'trilha de aprendizagem'), ', praticar com os ', h('a', { href: '#/simuladores' }, 'simuladores'), ' e conferir o que aprendeu no ', h('a', { href: '#/quiz' }, 'quiz'), '.'),
       h('div', { class: 'aviso-conteudo' }, icone('aviso'), h('p', null, 'Conteúdo educativo: não é recomendação de investimento e não substitui orientação profissional.'))));
 
-  main.replaceChildren(h('div', { class: 'container secao' },
+  const nestaPagina = indicePagina(SECOES.map(([id, t]) => ['sec-' + id, t]));
+  main.replaceChildren(h('div', { class: 'container secao pagina-sobre' },
     h('p', { class: 'sobretitulo' }, 'Projeto acadêmico de extensão'),
     h('h1', null, 'Sobre o projeto'),
     h('p', { class: 'lead' }, P.descricao_curta || 'Plataforma de educação econômica e financeira criada por três estudantes de graduação.'),
     h('p', null, h('span', { class: 'selo-independente' }, 'Autoria da equipe · sem chancela institucional')),
+    nestaPagina,
     h('div', { class: 'sobre-layout', style: 'margin-top:2rem' }, indice, conteudo)));
+  nestaPagina.ativar();
 
   const alvo = params.get('secao');
   if (alvo && document.getElementById('sec-' + alvo)) requestAnimationFrame(() => document.getElementById('sec-' + alvo).scrollIntoView());
@@ -2450,7 +2535,7 @@ function cartaoPainel(titulo, pergunta, corpo, nota) {
 }
 
 function achado(numero, titulo, texto, leitura, ...cartoes) {
-  return h('section', { class: 'secao painel-achado', 'aria-labelledby': 'achado-' + numero },
+  return h('section', { class: 'secao painel-achado', id: 'p-achado-' + numero, 'data-ancora': '', 'aria-labelledby': 'achado-' + numero },
     h('p', { class: 'sobretitulo' }, `Achado ${numero}`),
     h('h2', { id: 'achado-' + numero }, titulo),
     h('p', { class: 'lead', style: 'font-size:1.02rem' }, texto),
@@ -2478,14 +2563,14 @@ function paginaPesquisa(main) {
   const usaria = pegar(gl.usaria, 'Sim');
   const curtoNome = (r) => r.replace(/\s*\(b\d.*$/, '');
 
-  const metricas = h('div', { class: 'metricas painel-kpis' },
+  const metricas = h('div', { class: 'metricas painel-kpis', id: 'p-resumo', 'data-ancora': '' },
     [['Sabem o que é reserva de emergência', fmtPct(ac.b1?.pct), true, 'acertaram a definição'],
      ['Têm reserva que cobre 3 meses ou mais', fmtPct(P.reserva_3meses_pct), false, `${fmtPct(P.reserva_alguma_pct)} têm alguma reserva`],
      ['Têm dívida no cartão de crédito', fmtPct(cartao.pct), false, 'a dívida mais citada'],
      ['Usariam o glossário', fmtPct(usaria.pct), false, `mais ${fmtPct(pegar(gl.usaria, 'Talvez').pct)} talvez`]]
       .map(([rot, val, dest, sub]) => h('div', { class: 'metrica' + (dest ? ' destaque' : '') }, h('small', null, rot), h('b', null, val), h('small', null, sub))));
 
-  const sobreDados = h('div', { class: 'cartao painel-metodo' },
+  const sobreDados = h('div', { class: 'cartao painel-metodo', id: 'p-dados', 'data-ancora': '' },
     h('h2', { id: 'sobre-dados', style: 'font-size:1.25rem' }, 'Sobre estes dados'),
     h('ul', null,
       h('li', null, `${P.instrumento}, respondido por estudantes de graduação entre ${P.coleta}. A amostra é pequena e por conveniência (divulgação em turmas e grupos): os percentuais descrevem quem respondeu e não representam todos os universitários. Diferenças de poucos pontos percentuais entre grupos não devem ser lidas como diferenças reais.`),
@@ -2543,7 +2628,7 @@ function paginaPesquisa(main) {
         h('ul', { class: 'painel-lista' }, ['Investimentos', 'Diversificação', 'Orçamento pessoal', 'Inflação', 'Taxa Selic', 'Juros compostos', 'Reserva de emergência', 'Renegociação de dívidas'].map(n => h('li', null, linkConceito(n)))),
         h('p', null, 'E, como a maior lacuna está entre saber e praticar, o site oferece a trilha ', h('a', { href: '#/trilhas/dividas-sob-controle' }, 'Dívidas sob controle'), ' e as calculadoras de ', h('a', { href: '#/simuladores/reserva' }, 'reserva'), ' e de ', h('a', { href: '#/simuladores/divida' }, 'dívida'), '.'))),
 
-    h('section', { class: 'secao', 'aria-labelledby': 'tit-hipoteses' },
+    h('section', { class: 'secao', id: 'p-hipoteses', 'data-ancora': '', 'aria-labelledby': 'tit-hipoteses' },
       h('p', { class: 'sobretitulo' }, 'Hipóteses de trabalho'),
       h('h2', { id: 'tit-hipoteses' }, 'O que esperávamos e o que os dados mostram'),
       h('div', { class: 'tabela-rolavel' }, h('table', { class: 'tabela-simples' },
@@ -2551,14 +2636,17 @@ function paginaPesquisa(main) {
         h('tbody', null, P.hipoteses.map(x => h('tr', null, h('td', null, x.hipotese), h('td', null, x.evidencia), h('td', null, x.leitura))))))),
   ];
 
+  const nestaPagina = indicePagina([['p-resumo', 'Resumo'], ['p-dados', 'Sobre os dados'], ['p-achado-1', '1. Conhecimento'], ['p-achado-2', '2. Reserva'], ['p-achado-3', '3. Família'], ['p-achado-4', '4. Economia × demais'], ['p-achado-5', '5. O glossário'], ['p-hipoteses', 'Hipóteses']]);
   main.replaceChildren(h('div', { class: 'container secao' },
     h('p', { class: 'sobretitulo' }, 'Pesquisa · Educação financeira entre estudantes de graduação'),
     h('h1', null, 'Resultados da pesquisa'),
     h('p', { class: 'lead' }, 'O que descobrimos ao perguntar a estudantes de graduação o que sabem e o que fazem com o próprio dinheiro, em especial sobre reserva de emergência, e como é a vida financeira da família. Estes resultados orientam o conteúdo do glossário.'),
+    nestaPagina,
     metricas,
     sobreDados,
     ...conteudo,
     h('p', { class: 'fonte', style: 'margin-top:2rem' }, `Fonte: elaboração própria com dados da pesquisa (Google Forms, ${P.coleta}). Resultados preliminares. Tabelas agregadas e código no `, D.projeto?.repositorio ? h('a', { href: D.projeto.repositorio, target: '_blank', rel: 'noopener' }, 'repositório do projeto') : 'repositório do projeto', '. Veja também ', h('a', { href: '#/sobre?secao=pesquisa' }, 'como a pesquisa foi feita'), '.')));
+  nestaPagina.ativar();
 }
 
 // ===== app.js =====
@@ -2607,6 +2695,12 @@ function navegar() {
   if (mesmaPagina) return;
   document.title = TITULO;
   fecharMenu();
+  const aba = { inicio: 'inicio', glossario: 'glossario', conceito: 'glossario', enciclopedia: 'glossario', trilhas: 'trilhas', pesquisa: 'pesquisa' }[r.secao] || 'mais';
+  document.querySelectorAll('.barra-abas [data-aba]').forEach(a => {
+    const ativa = a.dataset.aba === aba;
+    if (a.tagName === 'A') { if (ativa) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+    else a.classList.toggle('ativo', ativa);
+  });
   document.querySelectorAll('.menu-principal a').forEach(a => {
     if (a.dataset.secao === r.secao || (r.secao === 'conceito' && a.dataset.secao === 'enciclopedia')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
@@ -2634,13 +2728,22 @@ function navegar() {
 
 // ---------- Topo ----------
 const menu = document.getElementById('menu'), btMenu = document.getElementById('btn-menu');
-function fecharMenu() { menu.classList.remove('aberto'); btMenu.setAttribute('aria-expanded', 'false'); btMenu.setAttribute('aria-label', 'Abrir menu'); }
-btMenu.addEventListener('click', () => {
+const btMais = document.getElementById('aba-mais');
+function fecharMenu() {
+  menu.classList.remove('aberto'); btMenu.setAttribute('aria-expanded', 'false'); btMenu.setAttribute('aria-label', 'Abrir menu');
+  btMenu.querySelector('use').setAttribute('href', '#i-menu');
+  if (btMais) { btMais.setAttribute('aria-expanded', 'false'); btMais.querySelector('use').setAttribute('href', '#i-menu'); }
+}
+function alternarMenu() {
   const aberto = menu.classList.toggle('aberto');
   btMenu.setAttribute('aria-expanded', aberto ? 'true' : 'false'); btMenu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
   btMenu.querySelector('use').setAttribute('href', aberto ? '#i-fechar' : '#i-menu');
+  if (btMais) { btMais.setAttribute('aria-expanded', aberto ? 'true' : 'false'); btMais.querySelector('use').setAttribute('href', aberto ? '#i-fechar' : '#i-menu'); }
   if (aberto) menu.querySelector('a').focus();
-});
+}
+btMenu.addEventListener('click', alternarMenu);
+btMais?.addEventListener('click', alternarMenu);
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('aberto')) { fecharMenu(); (btMais && getComputedStyle(btMais).display !== 'none' ? btMais : btMenu).focus(); } });
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) { fecharMenu(); btMenu.querySelector('use').setAttribute('href', '#i-menu'); } });
 
 const btTema = document.getElementById('btn-tema');
