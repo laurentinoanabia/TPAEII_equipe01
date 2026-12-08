@@ -289,7 +289,7 @@ label { font-weight: 600; font-size: .88rem; display: block; margin-bottom: .3re
 .abas [role="tab"][aria-selected="true"] { color: var(--marca); border-bottom-color: var(--marca); }
 .abas [role="tab"][aria-selected="true"] .num { background: var(--marca); color: var(--marca-tinta); }
 .painel-aba { animation: entrar .28s ease; }
-.painel-aba h3 { font-size: 1.35rem; }
+.painel-aba h3, .painel-aba .titulo-nivel { font-size: 1.35rem; }
 .texto-longo { font-size: 1rem; line-height: 1.75; max-width: var(--larg-texto); }
 .texto-longo p { margin: 0 0 1rem; }
 .bloco-sobre > h3 { margin-top: 1.75rem; }
@@ -374,6 +374,9 @@ nav.letras a:hover { background: var(--marca-suave); }
 .campo-sim .linha-entrada { display: flex; gap: .5rem; align-items: center; }
 .campo-sim .linha-entrada input[type="number"] { width: 7.5rem; flex: none; padding: .45rem .55rem; font-family: var(--mono); font-size: .9rem; }
 .campo-sim .unidade { font-size: .8rem; color: var(--tinta-3); }
+.campo-sim .valor-formatado { display: block; font: 600 .8rem/1.3 var(--mono); color: var(--marca); margin-top: .25rem; }
+.sim-entradas .restaurar { justify-self: start; grid-column: 1 / -1; }
+.sim-entradas .restaurar[disabled] { opacity: .45; cursor: default; }
 .campo-sim small { display: block; color: var(--tinta-3); font-size: .76rem; margin-top: .25rem; line-height: 1.35; }
 input[type="range"] { width: 100%; accent-color: var(--marca); height: 1.6rem; margin: .1rem 0 0; }
 .metricas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .75rem; margin-bottom: 1.25rem; }
@@ -443,6 +446,16 @@ details.tabela-dados th { position: sticky; top: 0; background: var(--superficie
 .etapas li.feito::before { content: "✓"; background: var(--marca); border-color: var(--marca); color: var(--marca-tinta); }
 .etapas a { font: 600 1.05rem var(--serif); }
 .etapas p { margin: .15rem 0 0; font-size: .88rem; color: var(--tinta-2); }
+.etapas li.proximo::before { border-color: var(--marca); color: var(--marca); }
+.etapa-acoes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .75rem; margin-top: .45rem; }
+.etapa-acoes .fonte { margin: 0; }
+a.proxima-etapa { margin-top: 1rem; border-left: 4px solid var(--marca); gap: .2rem; }
+a.proxima-etapa small { font: 600 .7rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ouro); }
+a.proxima-etapa strong { font: 600 1.25rem/1.25 var(--serif); }
+a.proxima-etapa > span:not(.seta) { color: var(--tinta-2); font-size: .92rem; }
+a.proxima-etapa .seta { font-weight: 600; margin-top: .3rem; }
+.trilha-meta { margin-top: 1rem; }
+.trilha-meta > div:first-child { grid-column: 1 / -1; }
 
 /* ---------- Quiz ---------- */
 .quiz { max-width: 46rem; }
@@ -459,7 +472,13 @@ details.tabela-dados th { position: sticky; top: 0; background: var(--superficie
 .opcao[disabled] { cursor: default; }
 .explicacao { margin-top: 1rem; padding: .9rem 1rem; border-radius: var(--raio-p); background: var(--superficie-2); font-size: .95rem; animation: entrar .25s ease; }
 .explicacao b { display: block; margin-bottom: .25rem; }
-.placar { font: 600 3rem/1 var(--serif); color: var(--marca); }
+.placar { font: 600 3rem/1 var(--serif); color: var(--marca); margin: 0; }
+.quiz-placar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--linha); }
+.quiz-sub { font-size: 1.05rem; margin: 1.25rem 0 .6rem; }
+.quiz-revisao { margin: 0; padding-left: 1.2rem; display: grid; gap: 1rem; }
+.quiz-revisao li { padding-left: .25rem; }
+.quiz-revisao p { margin: .25rem 0; font-size: .92rem; }
+.quiz-rev-perg { font-weight: 600; font-size: .98rem !important; }
 
 /* ---------- Busca global ---------- */
 .busca-global { position: fixed; inset: 0; z-index: 60; background: rgb(8 12 14 / .5); display: flex; justify-content: center; align-items: flex-start; padding: 8vh 1rem 1rem; animation: aparecer .15s ease; }
@@ -1669,10 +1688,14 @@ function montarSimulador(def, alvo, { nivelTitulo = 'h2' } = {}) {
     const compacto = a.campos.every(c => c.compacto);
     if (compacto) entradas.style.gridTemplateColumns = 'repeat(auto-fill, minmax(6.5rem, 1fr))';
     for (const c of a.campos) entradas.append(campo(c, val, () => atualizar(), uid));
+    const iniciais = Object.fromEntries((a.campos || []).map(c => [c.id, c.valor]));
+    const alterado = (a.campos || []).some(c => val[c.id] !== iniciais[c.id]);
+    entradas.append(h('button', { type: 'button', class: 'botao secundario pequeno restaurar', disabled: alterado ? null : true, onclick: () => { Object.assign(val, iniciais); render(); toast('Valores iniciais restaurados'); } }, 'Restaurar valores iniciais'));
     if (def.cenarios) entradas.append(h('div', null, h('label', null, 'Cenários prontos'), h('div', { class: 'cenarios-botoes' }, def.cenarios.map(([nome, vs]) =>
       h('button', { type: 'button', class: 'chip', onclick: () => { Object.assign(val, vs); render(); } }, nome)))));
     corpoAba.replaceChildren(h('div', { class: 'sim-corpo' }, entradas, saidas));
-    const atualizar = () => desenharSaida(a, val, saidas);
+    const btRest = entradas.querySelector('.restaurar');
+    const atualizar = () => { desenharSaida(a, val, saidas); if (btRest) btRest.disabled = !(a.campos || []).some(c => val[c.id] !== iniciais[c.id]); };
     atualizar();
   }
   render();
@@ -1707,10 +1730,15 @@ function campo(c, val, aoMudar, uid) {
   };
   faixa.addEventListener('input', () => definir(parseFloat(faixa.value), faixa));
   numero.addEventListener('input', () => { const x = parseFloat(numero.value); if (Number.isFinite(x)) definir(Math.max(c.min, Math.min(c.max * 10, x)), numero); });
+  // valores em reais aparecem também formatados (R$ 3.000,00), para conferir o que foi digitado
+  const moeda = /^R\$/.test(c.unidade || '') ? h('output', { class: 'valor-formatado', for: id, 'aria-live': 'off' }) : null;
+  const mostrarMoeda = () => { if (moeda) moeda.textContent = c.unidade === 'R$' ? brl(val[c.id]) : 'R$ ' + num(val[c.id], 0) + (c.unidade.includes('mi') ? ' milhões' : ''); };
+  mostrarMoeda();
+  faixa.addEventListener('input', mostrarMoeda); numero.addEventListener('input', mostrarMoeda);
   return h('div', { class: 'campo-sim' },
     h('label', { for: id }, c.rotulo),
     h('div', { class: 'linha-entrada' }, numero, h('span', { class: 'unidade' }, c.unidade || '')),
-    faixa, c.ajuda ? h('small', null, c.ajuda) : null);
+    moeda, faixa, c.ajuda ? h('small', null, c.ajuda) : null);
 }
 
 function desenharSaida(a, val, saidas) {
@@ -1723,7 +1751,7 @@ function desenharSaida(a, val, saidas) {
   const g = h('div'); if (r.grafico) filhos.push(g);
   if (r.texto) filhos.push(...r.texto.map(t => h('p', null, t)));
   if (r.extra) filhos.push(r.extra);
-  if (a.premissas) filhos.push(h('div', { class: 'premissas' }, icone('aviso'), h('div', null, h('p', null, h('b', null, 'Premissas, fórmulas e limitações')), a.premissas.map(p => h('p', null, p)),
+  if (a.premissas) filhos.push(h('div', { class: 'premissas' }, icone('aviso'), h('div', null, h('p', null, h('b', null, 'Como foi calculado: premissas, fórmulas e limitações')), a.premissas.map(p => h('p', null, p)),
     h('p', null, 'Limitação geral: é um modelo didático e simplificado, com valores hipotéticos editáveis. Não é previsão, não é recomendação de investimento e não substitui análise profissional. ', h('a', { href: '#/sobre?secao=metodologia' }, 'Como os simuladores foram construídos')))));
   saidas.replaceChildren(...filhos);
   if (r.grafico) grafico(g, r.grafico);
@@ -1799,8 +1827,14 @@ function paginaGlossario(main, { foco } = {}) {
   function mostrar() {
     const q = norm(busca.value.trim());
     const t = tema.value, n = nivel.value;
+    const palavrasQ = q.split(/\s+/).filter(Boolean);
     const achados = D.verbetes
-      .filter(v => (!t || v.tema === t) && (!n || v.nivel === n) && (!q || norm(v.termo + ' ' + (v.sinonimos || []).join(' ') + ' ' + v.definicao + ' ' + (v.exemplo || '')).includes(q)))
+      .filter(v => {
+        if ((t && v.tema !== t) || (n && v.nivel !== n)) return false;
+        if (!q) return true;
+        const txt = norm(v.termo + ' ' + (v.sinonimos || []).join(' ') + ' ' + v.definicao + ' ' + (v.exemplo || ''));
+        return txt.includes(q) || palavrasQ.every(w => txt.includes(w));
+      })
       .sort((a, b) => a.termo.localeCompare(b.termo, 'pt-BR'));
     contagem.textContent = achados.length + (achados.length === 1 ? ' termo encontrado' : ' termos encontrados');
     limpar.hidden = !q && !t && !n;
@@ -1890,7 +1924,7 @@ function perguntaInterativa(q, { aoResponder } = {}) {
       b.setAttribute('aria-label', (certo ? 'Resposta certa: ' : 'Resposta errada: ') + texto);
       retorno.replaceChildren(h('div', { class: 'explicacao' }, h('b', null, certo ? 'Correto!' : `Não é essa. A resposta é ${LETRAS[q.correta]}.`), q.explicacao,
         v ? h('p', { style: 'margin:.5rem 0 0' }, h('a', { href: '#/conceito/' + v.slug }, `Revisar: ${v.termo} →`)) : null));
-      aoResponder && aoResponder(certo);
+      aoResponder && aoResponder(certo, i);
     });
     opcoes.append(b);
   });
@@ -1920,29 +1954,54 @@ function paginaQuiz(main, params) {
     h('p', { class: 'lead' }, `${D.quiz.length} perguntas sobre todos os temas. Cada rodada sorteia até 10. Ao responder, você vê a explicação e o link para revisar o conceito.`),
     filtros, area));
 
-  function iniciar() {
-    const pool = D.quiz.filter(q => (!tema || temaDe(q) === tema) && (!nivel || (q.nivel || achar(slug(q.conceito))?.nivel) === nivel));
-    const rodada = embaralhar(pool, aleatorio(Date.now())).slice(0, 10);
+  function iniciar(somente) {
+    const pool = somente || D.quiz.filter(q => (!tema || temaDe(q) === tema) && (!nivel || (q.nivel || achar(slug(q.conceito))?.nivel) === nivel));
+    const rodada = somente ? somente.slice() : embaralhar(pool, aleatorio(Date.now())).slice(0, 10);
     let i = 0, acertos = 0;
+    const respostas = [];
     const chave = (tema || 'todos') + '|' + (nivel || 'todos');
     const passo = () => {
       if (!rodada.length) { area.replaceChildren(h('p', null, 'Ainda não há perguntas para essa combinação. Escolha outro tema ou nível.')); return; }
       if (i >= rodada.length) {
-        progresso.gravarQuiz(chave, acertos, rodada.length);
+        if (!somente) progresso.gravarQuiz(chave, acertos, rodada.length);
         const pctAc = Math.round(100 * acertos / rodada.length);
-        area.replaceChildren(h('div', { class: 'cartao', style: 'text-align:center;padding:2rem' },
-          h('p', { class: 'placar' }, `${acertos}/${rodada.length}`),
-          h('p', null, pctAc >= 80 ? 'Excelente! Você domina esse conteúdo.' : pctAc >= 50 ? 'Bom resultado. Revise os conceitos que errou.' : 'Vale revisar os conceitos e tentar de novo.'),
-          hist[chave] ? h('p', { class: 'fonte' }, `Seu melhor resultado anterior: ${hist[chave].acertos}/${hist[chave].total}`) : null,
-          h('div', { class: 'chips', style: 'justify-content:center;margin-top:1rem' },
-            h('button', { type: 'button', class: 'botao', onclick: iniciar }, 'Nova rodada'),
+        // desempenho por tema
+        const porTema = new Map();
+        for (const r of respostas) { const t = porTema.get(r.tema) || { certas: 0, total: 0 }; t.total++; if (r.certo) t.certas++; porTema.set(r.tema, t); }
+        const erradas = respostas.filter(r => !r.certo);
+        area.replaceChildren(h('div', { class: 'cartao quiz-resultado' },
+          h('div', { class: 'quiz-placar' },
+            h('div', null, h('p', { class: 'placar' }, `${acertos}/${rodada.length}`), h('p', { class: 'fonte', style: 'margin:0' }, `${pctAc}% de acerto${somente ? ' na revisão' : ''}`)),
+            h('div', null,
+              h('p', { style: 'margin:0;font-weight:600' }, pctAc >= 80 ? 'Excelente! Você domina esse conteúdo.' : pctAc >= 50 ? 'Bom resultado. Revise os conceitos que errou.' : 'Vale revisar os conceitos e tentar de novo.'),
+              !somente && hist[chave] ? h('p', { class: 'fonte', style: 'margin:.25rem 0 0' }, `Seu melhor resultado anterior neste filtro: ${hist[chave].acertos}/${hist[chave].total}`) : null)),
+          h('h2', { class: 'quiz-sub' }, 'Desempenho por assunto'),
+          h('div', { class: 'barras-h', role: 'list' }, [...porTema].sort((a, b) => D.temas.indexOf(a[0]) - D.temas.indexOf(b[0])).map(([t, x]) =>
+            h('div', { class: 'barra-h', role: 'listitem', 'aria-label': `${t}: ${x.certas} de ${x.total} certas` },
+              h('span', null, t),
+              h('div', { class: 'trilho', 'aria-hidden': 'true' }, h('span', { style: `left:0;width:${100 * x.certas / x.total}%;background:${x.certas === x.total ? 'var(--pos)' : 'var(--marca)'}` })),
+              h('output', null, `${x.certas}/${x.total}`)))),
+          erradas.length ? [h('h2', { class: 'quiz-sub' }, 'Para revisar'),
+            h('ol', { class: 'quiz-revisao' }, erradas.map(r => {
+              const v = achar(slug(r.q.conceito));
+              return h('li', null, h('p', { class: 'quiz-rev-perg' }, r.q.pergunta),
+                h('p', null, h('span', { class: 'etiqueta', style: 'background:color-mix(in srgb, var(--neg) 12%, transparent);color:var(--neg)' }, 'Sua resposta'), ' ', r.q.opcoes[r.escolha]),
+                h('p', null, h('span', { class: 'etiqueta', style: 'background:color-mix(in srgb, var(--pos) 14%, transparent);color:var(--pos)' }, 'Correta'), ' ', r.q.opcoes[r.q.correta]),
+                r.q.explicacao ? h('p', { class: 'fonte' }, r.q.explicacao) : null,
+                v ? h('a', { href: '#/conceito/' + v.slug }, `Estudar ${v.termo} →`) : null);
+            }))] : h('p', { class: 'fonte' }, 'Nenhum erro nesta rodada.'),
+          h('div', { class: 'chips', style: 'margin-top:1.25rem' },
+            erradas.length ? h('button', { type: 'button', class: 'botao', onclick: () => iniciar(erradas.map(r => r.q)) }, `Refazer as ${erradas.length} que errei`) : null,
+            h('button', { type: 'button', class: erradas.length ? 'botao secundario' : 'botao', onclick: () => iniciar() }, 'Nova rodada'),
             h('a', { class: 'botao secundario', href: '#/trilhas' }, 'Ir para as trilhas'))));
+        area.querySelector('.placar')?.setAttribute('tabindex', '-1');
+        area.querySelector('.placar')?.focus();
         return;
       }
       const q = rodada[i];
       const prox = h('button', { type: 'button', class: 'botao', hidden: true, style: 'margin-top:1rem' }, i === rodada.length - 1 ? 'Ver resultado' : 'Próxima pergunta', icone('seta'));
       prox.addEventListener('click', () => { i++; passo(); area.querySelector('.quiz-pergunta')?.focus(); });
-      const item = perguntaInterativa(q, { aoResponder: (certo) => { if (certo) acertos++; prox.hidden = false; prox.focus(); } });
+      const item = perguntaInterativa(q, { aoResponder: (certo, escolha) => { if (certo) acertos++; respostas.push({ q, certo, escolha, tema: temaDe(q) }); prox.hidden = false; prox.focus(); } });
       item.querySelector('.quiz-pergunta').tabIndex = -1;
       area.replaceChildren(h('div', { class: 'cartao' },
         h('div', { class: 'quiz-topo' }, h('span', null, `Pergunta ${i + 1} de ${rodada.length}`), h('span', null, `${acertos} ${acertos === 1 ? 'acerto' : 'acertos'}`)),
@@ -2074,7 +2133,7 @@ function paginaConceito(main, id, params) {
   // Abas acessíveis (padrão WAI-ARIA tabs)
   const lista = h('div', { class: 'abas', role: 'tablist', 'aria-label': 'Níveis de aprofundamento' });
   const paineis = niveis.map(([k, nome], i) => h('section', { class: 'painel-aba', role: 'tabpanel', id: 'p-' + k, 'aria-labelledby': 't-' + k, tabindex: '0', hidden: i !== atual ? true : null },
-    h('h3', null, `Nível ${NIVEIS_CONTEUDO.findIndex(n => n[0] === k) + 1} · ${nome}`)));
+    h('h2', { class: 'titulo-nivel' }, `Nível ${NIVEIS_CONTEUDO.findIndex(n => n[0] === k) + 1} · ${nome}`)));
   const preenchido = new Set();
   const preencher = (i) => { if (!preenchido.has(i)) { paineis[i].append(conteudoNivel(v, niveis[i][0])); preenchido.add(i); } };
   const selecionar = (i, focar) => {
@@ -2303,13 +2362,19 @@ function cartaoSimulador(sim) {
     h('div', { class: 'rodape-cartao' }, h('span', null, sim.conceitos.slice(0, 2).join(' · ')), h('span', { class: 'seta' }, icone('seta'))));
 }
 
+// Minutos estimados de leitura de uma trilha (soma dos conceitos, 200 palavras por minuto)
+function minutosTrilha(t) {
+  return t.conceitos.map(n => achar(slug(n))).filter(Boolean).reduce((m, v) => m + Math.max(1, Math.round(palavras(v) / 200)), 0);
+}
+const duracao = (min) => (min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${min % 60 ? (min % 60) + ' min' : ''}`.trim());
+
 function cartaoTrilha(t) {
   const p = progresso.trilha(t);
   return h('a', { class: 'cartao trilha-cartao revelar', href: '#/trilhas/' + t.id },
     h('div', { class: 'icone-cartao' }, icone(t.icone || 'trilha')),
     h('span', { class: 'etiqueta ' + classeNivel(t.nivel) }, t.nivel), h('h3', { style: 'margin-top:.6rem' }, t.titulo), h('p', null, t.descricao),
     h('div', { class: 'barra-progresso', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': p.pct, 'aria-label': 'Progresso na trilha' }, h('span', { style: `width:${p.pct}%` })),
-    h('div', { class: 'rodape-cartao' }, h('span', null, `${p.feitos} de ${p.total} conceitos`), h('span', { class: 'seta' }, icone('seta'))));
+    h('div', { class: 'rodape-cartao' }, h('span', null, p.pct === 100 ? 'Concluída' : `${p.feitos} de ${p.total} etapas · cerca de ${duracao(minutosTrilha(t))}`), h('span', { class: 'seta' }, icone('seta'))));
 }
 
 function paginaEnciclopedia(main, params) {
@@ -2388,15 +2453,36 @@ function paginaTrilhas(main, id) {
     document.title = t.titulo + ' – Glossário da Economia';
     const est = progresso.estudados(), p = progresso.trilha(t);
     const itens = t.conceitos.map(n => achar(slug(n))).filter(Boolean);
-    const proximo = itens.find(v => !est.has(v.slug)) || itens[0];
+    const proximo = itens.find(v => !est.has(v.slug));
+    const concluida = !proximo && itens.length > 0;
+    const min = minutosTrilha(t);
+    const etapa = (v, k) => {
+      const feito = est.has(v.slug), eProx = proximo && v.slug === proximo.slug;
+      const bt = h('button', { type: 'button', class: 'botao secundario pequeno', 'aria-pressed': feito ? 'true' : 'false', 'aria-label': (feito ? 'Desmarcar ' : 'Marcar como estudado: ') + v.termo },
+        icone('check'), h('span', null, feito ? 'Estudado' : 'Marcar como estudado'));
+      bt.addEventListener('click', () => { progresso.alternar(v.slug); const y = scrollY; paginaTrilhas(main, id); scrollTo(0, y); });
+      return h('li', { class: (feito ? 'feito' : '') + (eProx ? ' proximo' : '') },
+        h('a', { href: `#/conceito/${v.slug}?trilha=${t.id}` }, v.termo),
+        eProx ? h('span', { class: 'etiqueta basico', style: 'margin-left:.5rem' }, 'Próxima etapa') : null,
+        h('p', null, v.definicao),
+        h('div', { class: 'etapa-acoes' }, h('span', { class: 'fonte' }, `Etapa ${k + 1} · ${Math.max(1, Math.round(palavras(v) / 200))} min`), bt));
+    };
     main.replaceChildren(h('div', { class: 'estreito' },
       h('nav', { class: 'migalhas', 'aria-label': 'Você está em' }, h('a', { href: '#/trilhas' }, 'Trilhas'), h('span', { 'aria-hidden': 'true' }, '/'), h('span', null, t.titulo)),
-      h('span', { class: 'etiqueta ' + classeNivel(t.nivel) }, t.nivel), h('h1', { style: 'margin-top:.6rem' }, t.titulo), h('p', { class: 'lead' }, t.descricao),
-      h('div', { class: 'barra-progresso', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': p.pct, 'aria-label': 'Progresso' }, h('span', { style: `width:${p.pct}%` })),
-      h('p', { class: 'fonte' }, `${p.feitos} de ${p.total} conceitos estudados (${p.pct}%)`),
-      proximo ? h('p', null, h('a', { class: 'botao', href: `#/conceito/${proximo.slug}?trilha=${t.id}` }, p.feitos ? 'Continuar de onde parei' : 'Começar a trilha', icone('seta'))) : null,
-      h('ol', { class: 'etapas secao' }, itens.map(v => h('li', { class: est.has(v.slug) ? 'feito' : '' },
-        h('a', { href: `#/conceito/${v.slug}?trilha=${t.id}` }, v.termo), h('p', null, v.definicao)))),
+      h('span', { class: 'etiqueta ' + classeNivel(t.nivel) }, t.nivel), h('h1', { style: 'margin-top:.6rem' }, t.titulo),
+      h('dl', { class: 'metodo-resumo trilha-meta' },
+        h('div', null, h('dt', null, 'Objetivo'), h('dd', null, t.descricao)),
+        h('div', null, h('dt', null, 'Nível'), h('dd', null, t.nivel)),
+        h('div', null, h('dt', null, 'Tempo estimado'), h('dd', null, `cerca de ${duracao(min)} de leitura`)),
+        h('div', null, h('dt', null, 'Etapas'), h('dd', null, `${itens.length} conceitos${t.simuladores?.length ? ` e ${t.simuladores.length} simuladores` : ''}`))),
+      h('div', { class: 'barra-progresso', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': p.pct, 'aria-label': 'Progresso na trilha', style: 'margin-top:1.25rem' }, h('span', { style: `width:${p.pct}%` })),
+      h('p', { class: 'fonte' }, `${p.feitos} de ${p.total} etapas estudadas (${p.pct}%). O progresso fica salvo só neste navegador.`),
+      concluida
+        ? h('div', { class: 'bloco-marcado fato' }, h('span', { class: 'marcador' }, 'Trilha concluída'), h('p', null, 'Você estudou todos os conceitos desta trilha. Teste o que aprendeu no quiz ou escolha a próxima trilha.'))
+        : h('a', { class: 'cartao proxima-etapa', href: `#/conceito/${proximo.slug}?trilha=${t.id}` },
+            h('small', null, p.feitos ? 'Continue de onde parou' : 'Comece por aqui'), h('strong', null, proximo.termo), h('span', null, proximo.definicao), h('span', { class: 'seta' }, p.feitos ? 'Continuar →' : 'Começar a trilha →')),
+      h('h2', { style: 'margin-top:2rem' }, 'Etapas'),
+      h('ol', { class: 'etapas' }, itens.map(etapa)),
       t.simuladores?.length ? h('section', { class: 'secao' }, h('h2', null, 'Pratique com'), h('div', { class: 'chips' }, t.simuladores.map(sid => porId.get(sid)).filter(Boolean).map(sm => h('a', { class: 'chip', href: '#/simuladores/' + sm.id }, sm.titulo)))) : null,
       h('p', null, h('a', { class: 'botao secundario', href: '#/quiz?tema=' + encodeURIComponent(t.tema_quiz || '') }, 'Testar com o quiz'))));
     return;
