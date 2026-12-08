@@ -386,6 +386,11 @@ input[type="range"] { width: 100%; accent-color: var(--marca); height: 1.6rem; m
 .metrica.destaque { background: var(--marca-suave); border-color: transparent; }
 .metrica.destaque b { color: var(--marca); }
 .metrica .pos { color: var(--pos); } .metrica .neg { color: var(--neg); }
+.alerta-rv { border: 1px solid color-mix(in srgb, var(--neg) 35%, var(--linha)); border-left: 4px solid var(--neg); background: color-mix(in srgb, var(--neg) 6%, var(--superficie)); border-radius: var(--raio-p); padding: .85rem 1rem; margin-bottom: 1.1rem; font-size: .88rem; }
+.alerta-rv-titulo { display: flex; gap: .5rem; align-items: center; margin: 0 0 .4rem; font-weight: 700; color: var(--neg); font-size: .95rem; }
+.alerta-rv ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem; color: var(--tinta-2); }
+.alerta-rv b { color: var(--tinta); }
+.tabela-cenarios td.pos { color: var(--pos); } .tabela-cenarios td.neg { color: var(--neg); }
 .premissas { font-size: .82rem; color: var(--tinta-2); background: var(--ouro-suave); border-radius: var(--raio-p); padding: .75rem 1rem; margin-top: 1rem; display: flex; gap: .6rem; }
 .premissas .ic { color: var(--ouro); margin-top: .15rem; }
 .premissas p { margin: 0 0 .3rem; } .premissas p:last-child { margin: 0; }
@@ -1446,18 +1451,18 @@ const SIMULADORES = [
   },
   {
     id: 'investimentos', titulo: 'Simulador de investimentos', icone: 'mercado',
-    resumo: 'Compare renda fixa e renda variável com premissas explícitas e veja a faixa de resultados possíveis.',
+    resumo: 'Compare quanto você investiria, quanto ganharia e quanto pagaria de imposto na renda fixa e na renda variável. Na renda variável, veja a faixa de resultados possíveis, inclusive os ruins.',
     conceitos: ['Risco e retorno', 'Volatilidade', 'Renda fixa', 'Ações', 'Diversificação'],
     campos: [
       { id: 'inicial', rotulo: 'Valor inicial', min: 0, max: 500000, passo: 500, valor: 10000, unidade: 'R$' },
       { id: 'aporte', rotulo: 'Aporte mensal', min: 0, max: 20000, passo: 50, valor: 300, unidade: 'R$' },
       { id: 'anos', rotulo: 'Prazo', min: 1, max: 30, passo: 1, valor: 10, unidade: 'anos' },
-      { id: 'rf', rotulo: 'Renda fixa: taxa', min: 0, max: 25, passo: 0.1, valor: 11, unidade: '% a.a.' },
-      { id: 'rv', rotulo: 'Renda variável: retorno médio', min: -10, max: 30, passo: 0.5, valor: 13, unidade: '% a.a.', ajuda: 'Suposição sua. Retornos passados não garantem retornos futuros.' },
-      { id: 'vol', rotulo: 'Renda variável: volatilidade', min: 0, max: 60, passo: 1, valor: 22, unidade: '% a.a.', ajuda: 'O quanto o retorno oscila. Ações costumam oscilar bem mais que a renda fixa.' },
-      { id: 'ir', rotulo: 'IR sobre o ganho (os dois)', min: 0, max: 22.5, passo: 2.5, valor: 15, unidade: '%' },
+      { id: 'rf', rotulo: 'Renda fixa: taxa contratada', min: 0, max: 25, passo: 0.1, valor: 11, unidade: '% a.a.', ajuda: 'Valor de exemplo. Na renda fixa a regra de remuneração é conhecida na aplicação.' },
+      { id: 'rv', rotulo: 'Renda variável: retorno médio suposto', min: -10, max: 30, passo: 0.5, valor: 13, unidade: '% a.a.', ajuda: 'É um palpite, não uma taxa: ninguém garante esse retorno. Retornos passados não garantem retornos futuros.' },
+      { id: 'vol', rotulo: 'Renda variável: volatilidade', min: 0, max: 60, passo: 1, valor: 22, unidade: '% a.a.', ajuda: 'O quanto o retorno oscila de um ano para outro. Quanto maior, mais largos os cenários bons e ruins.' },
+      { id: 'ir', rotulo: 'Imposto de renda sobre o ganho (os dois)', min: 0, max: 22.5, passo: 2.5, valor: 15, unidade: '%', ajuda: 'Simplificação: a mesma alíquota para os dois. Na prática, renda fixa e ações têm regras de imposto diferentes.' },
     ],
-    premissas: ['Renda fixa: taxa constante, sem risco de crédito, com IR cobrado no resgate. Renda variável: 1.000 trajetórias simuladas com retornos mensais aleatórios (distribuição lognormal) que têm a média e a volatilidade informadas.', 'Não inclui custos, taxas, dividendos reinvestidos nem tributação detalhada. É um modelo didático, não uma previsão nem uma recomendação de investimento.'],
+    premissas: ['Renda fixa: taxa constante convertida para o mês por (1 + taxa)^(1/12) − 1, aportes no fim de cada mês, sem risco de crédito, com IR cobrado uma vez no resgate sobre o ganho.', 'Renda variável: 1.000 trajetórias simuladas com retornos mensais aleatórios (distribuição lognormal) que têm, em média, o retorno e a volatilidade informados. Os cenários pessimista, mediano e otimista são os percentis 10, 50 e 90 dessas trajetórias, depois do IR.', 'Ganho = saldo − total investido. Ganho líquido = ganho bruto − IR. O IR só é cobrado quando há ganho.', 'Não inclui custos, taxas de corretagem e de administração, dividendos, inflação nem as regras detalhadas de tributação. É um modelo didático, não uma previsão nem uma recomendação de investimento.'],
     calcular(v) {
       const meses = v.anos * 12, rng = aleatorio(20261110);
       const im = anual2mensal(v.rf / 100);
@@ -1474,17 +1479,51 @@ const SIMULADORES = [
       const rf = anos.map(a => { let s = v.inicial; for (let m = 0; m < a * 12; m++) s = s * (1 + im) + v.aporte; return liq(s, a); });
       const p10 = anos.map(a => liq(q(porAno[a], 0.10), a)), p50 = anos.map(a => liq(q(porAno[a], 0.5), a)), p90 = anos.map(a => liq(q(porAno[a], 0.90), a));
       const prob = porAno[v.anos].filter(x => liq(x, v.anos) > rf.at(-1)).length / N;
+      // decomposição do resultado final: investido, bruto, ganho, imposto e líquido (mesmas fórmulas acima)
+      const T = v.anos, inv = investido(T);
+      let rfBruto = v.inicial; for (let m = 0; m < T * 12; m++) rfBruto = rfBruto * (1 + im) + v.aporte;
+      const conta = (bruto) => { const ganho = bruto - inv, ir = ganho > 0 ? ganho * v.ir / 100 : 0; return { bruto, ganho, ir, liquido: bruto - ir, ganhoLiq: ganho - ir }; };
+      const cen = [['Renda fixa', conta(rfBruto)], ['Renda variável: pessimista', conta(q(porAno[T], 0.10))], ['Renda variável: mediano', conta(q(porAno[T], 0.5))], ['Renda variável: otimista', conta(q(porAno[T], 0.90))]];
+      const probPerda = porAno[T].filter(x => liq(x, T) < inv).length / N;
+      const reais = (x) => fBRL.format(x);
+      const sinal = (x) => (x > 0 ? '+' : '') + reais(x);
+      const cls = (x) => (x < 0 ? 'neg' : 'pos');
+      const linha = (rot, f, c) => h('tr', null, h('td', null, rot), cen.map(([, r]) => h('td', { class: c ? c(f(r)) : null }, f(r) === null ? '—' : (c ? sinal(f(r)) : reais(f(r))))));
+      const tabela = h('div', { class: 'tabela-rolavel' }, h('table', { class: 'tabela-cenarios' },
+        h('caption', { class: 'vh' }, `Resultado após ${T} anos em cada cenário`),
+        h('thead', null, h('tr', null, h('th', null, `Após ${T} ${T === 1 ? 'ano' : 'anos'}`), cen.map(([n]) => h('th', { scope: 'col' }, n)))),
+        h('tbody', null,
+          linha('Total investido (do seu bolso)', () => inv),
+          linha('Saldo bruto', r => r.bruto),
+          linha('Ganho bruto', r => r.ganho, cls),
+          linha('Imposto de renda', r => -r.ir, (x) => (x < 0 ? 'neg' : '')),
+          linha('Ganho líquido', r => r.ganhoLiq, cls),
+          linha('Saldo líquido', r => r.liquido),
+          h('tr', null, h('td', null, 'Rendimento líquido acumulado'), cen.map(([, r]) => h('td', { class: cls(r.ganhoLiq) }, (r.ganhoLiq >= 0 ? '+' : '') + pct(100 * r.ganhoLiq / inv, 1)))))));
+      const rv = cen[2][1], rfc = cen[0][1];
       return {
+        alerta: h('div', { class: 'alerta-rv', role: 'note' },
+          h('p', { class: 'alerta-rv-titulo' }, icone('aviso'), 'Renda variável não é tão simples quanto um número'),
+          h('ul', null,
+            h('li', null, h('b', null, 'Não tem taxa garantida. '), 'O “retorno médio” acima é uma suposição sua. O resultado real pode ficar muito acima ou muito abaixo dele.'),
+            h('li', null, h('b', null, 'Pode dar prejuízo. '), `Nesta simulação, em ${pct(100 * probPerda, 0)} dos cenários o valor líquido termina abaixo do que você colocou. Em prazos curtos essa chance costuma ser maior.`),
+            h('li', null, h('b', null, 'O caminho oscila. '), 'Mesmo quando termina bem, o saldo pode cair bastante no meio do caminho. Quem precisa resgatar numa queda realiza a perda.'),
+            h('li', null, h('b', null, 'O passado não garante o futuro. '), 'Médias históricas mudam com o período escolhido e não se repetem por obrigação.'),
+            h('li', null, h('b', null, 'Antes de começar: '), 'tenha a ', h('a', { href: '#/simuladores/reserva' }, 'reserva de emergência'), ' montada, diversifique e use dinheiro que pode esperar anos. Veja ', linkConceito('Risco e retorno'), ' e ', linkConceito('Diversificação'), '.'))),
         metricas: [
-          { rot: 'Renda fixa ao final (líquido)', val: brl(rf.at(-1)), destaque: true },
-          { rot: 'Renda variável: resultado mediano', val: brl(p50.at(-1)) },
-          { rot: 'Renda variável: 10% piores cenários abaixo de', val: brl(p10.at(-1)), cls: 'neg' },
-          { rot: 'Renda variável: 10% melhores cenários acima de', val: brl(p90.at(-1)), cls: 'pos' },
+          { rot: `Você investe, em ${T} ${T === 1 ? 'ano' : 'anos'}`, val: brl(inv) },
+          { rot: 'Renda fixa: ganho líquido de IR', val: sinal(rfc.ganhoLiq), destaque: true, cls: cls(rfc.ganhoLiq) },
+          { rot: 'Renda variável: ganho líquido no cenário mediano', val: sinal(rv.ganhoLiq), cls: cls(rv.ganhoLiq) },
+          { rot: 'Renda variável: chance de terminar com prejuízo', val: pct(100 * probPerda, 0), cls: probPerda > 0 ? 'neg' : '' },
           { rot: 'Chance de a renda variável superar a fixa', val: pct(100 * prob, 0) },
-          { rot: 'Total investido', val: brl(investido(v.anos)) },
+        ],
+        extraAntes: h('div', null, h('h4', { class: 'subtema-titulo' }, 'Quanto você ganha em cada cenário'), tabela,
+          h('p', { class: 'fonte' }, 'Pessimista: só 10% das simulações terminam abaixo deste valor. Mediano: metade termina acima e metade abaixo. Otimista: só 10% terminam acima. O cenário mediano não é uma promessa.')),
+        texto: [
+          `Leitura: na renda fixa, com ${pct(v.rf, 1)} ao ano, você sabe de antemão quanto vai ganhar (${sinal(rfc.ganhoLiq)} depois do IR). Na renda variável, o ganho depende do mercado: no cenário mediano seria ${sinal(rv.ganhoLiq)}, mas o pessimista dá ${sinal(cen[1][1].ganhoLiq)} e o otimista, ${sinal(cen[3][1].ganhoLiq)}. Essa distância entre os cenários é o risco.`,
         ],
         grafico: { x: anos, formatoX: anoX, nomeX: 'Ano', formatoY: compacto, titulo: 'Renda fixa e faixa de resultados da renda variável',
-          faixa: { nome: 'Renda variável: 80% dos cenários', inferior: p10, superior: p90, cor: C2 },
+          faixa: { nome: 'Renda variável: 80% dos cenários (do pessimista ao otimista)', inferior: p10, superior: p90, cor: C2 },
           series: [
             { nome: 'Renda fixa', valores: rf, cor: C1, formatoDica: brl },
             { nome: 'Renda variável (mediana)', valores: p50, cor: C2, formatoDica: brl },
@@ -1745,6 +1784,7 @@ function desenharSaida(a, val, saidas) {
   let r;
   try { r = a.calcular({ ...val }); } catch (e) { console.error(e); saidas.replaceChildren(h('p', null, 'Não foi possível calcular com esses valores.')); return; }
   const filhos = [];
+  if (r.alerta) filhos.push(r.alerta);
   if (r.metricas) filhos.push(h('div', { class: 'metricas' }, r.metricas.map(m => h('div', { class: 'metrica' + (m.destaque ? ' destaque' : '') }, h('small', null, m.rot), h('b', { class: m.cls || '' }, m.val)))));
   if (r.extraAntes) filhos.push(r.extraAntes);
   if (r.barras) { const b = h('div'); barras(b, r.barras, r.formatoBarras || num); filhos.push(b); }
