@@ -2855,7 +2855,7 @@ function paginaPesquisa(main) {
 
     achado(2, 'Saber o que é reserva não acompanha tê-la',
       `Enquanto ${fmtPct(ac.b1?.pct)} definem corretamente a reserva de emergência, ${fmtPct(reservaSim.pct)} dizem ter uma reserva completa e ${fmtPct(P.reserva_3meses_pct)} têm reserva que cobre 3 meses ou mais de gastos. Só ${fmtPct(pegar(pr.planeja, 'Sempre').pct)} planejam sempre os gastos do mês.`,
-      'Ter acertado as perguntas de conhecimento não diferencia quem tem reserva de quem não tem. Já os hábitos andam juntos: quem poupa todo mês e quem planeja os gastos relata ter reserva com mais frequência. Isso é associação: renda, idade e apoio da família podem influenciar tudo ao mesmo tempo.',
+      'Ter acertado as perguntas de conhecimento não diferencia quem tem reserva de quem não tem, e também não livra de dívidas: cerca de um em cada quatro de quem acertou todas as perguntas tem alguma dívida hoje. Já os hábitos andam juntos: quem poupa todo mês e quem planeja os gastos relata ter reserva com mais frequência. Isso é associação: renda, idade e apoio da família podem influenciar tudo ao mesmo tempo.',
       cartaoPainel('Tem reserva de emergência?', 'Percentual de todos os respondentes.', barrasPesquisa(pr.tem_reserva)),
       cartaoPainel('Quantos meses a reserva cobre', `Só quem tem reserva total ou parcial (${fmtPct(P.reserva_alguma_pct)} dos respondentes).`, barrasPesquisa(pr.cobertura)),
       cartaoPainel('Planeja os gastos do mês?', 'Percentual de todos os respondentes.', barrasPesquisa(pr.planeja)),
@@ -2863,7 +2863,7 @@ function paginaPesquisa(main) {
 
     achado(3, 'Quando a família tem reserva, o estudante relata ter reserva com mais frequência',
       `Entre os estudantes que dizem que a família tem reserva, ${fmtPct(pegar(fa.reserva_estudante, 'Família tem reserva').pct)} têm alguma reserva, contra ${fmtPct(pegar(fa.reserva_estudante, 'Não sabe se a família tem').pct)} entre os que não sabem se a família tem (o grupo cuja família não tem reserva é pequeno demais para ser mostrado). Quando a família conversa sobre dinheiro com frequência, ${fmtPct(pegar(fa.poupa_por_conversa, 'Conversam frequentemente').pct)} poupam todo mês, contra ${fmtPct(pegar(fa.poupa_por_conversa, 'Conversam às vezes').pct)} quando a conversa é só às vezes.`,
-      'O padrão é compatível com a ideia de que hábitos financeiros se aprendem em casa, mas não prova esse efeito: a reserva da família e a do estudante podem ter a mesma origem (por exemplo, a renda da família), e as duas informações vêm do mesmo respondente. A conversa em casa não aparece ligada a mais acertos nas perguntas de conhecimento.',
+      'O padrão é compatível com a ideia de que hábitos financeiros se aprendem em casa, mas não prova esse efeito: a reserva da família e a do estudante podem ter a mesma origem (por exemplo, a renda da família), e as duas informações vêm do mesmo respondente. Não saber se a família tem reserva também diz algo: nesse grupo, quase todos contam que o dinheiro é assunto em casa só às vezes ou nunca. A conversa em casa não aparece ligada a mais acertos nas perguntas de conhecimento.',
       cartaoPainel('Estudante com alguma reserva, segundo a família', 'Percentual dentro de cada grupo.', barrasPesquisa(fa.reserva_estudante, { cor: 'var(--s3)' })),
       cartaoPainel('Estudante que poupa todo mês, segundo a conversa em casa', 'Percentual dentro de cada grupo.', barrasPesquisa(fa.poupa_por_conversa, { cor: 'var(--s3)' })),
       cartaoPainel('A família tem reserva?', 'Percentual de todos os respondentes, segundo o relato do estudante.', barrasPesquisa(fa.reserva)),
@@ -2890,7 +2890,7 @@ function paginaPesquisa(main) {
       cartaoPainel('O que fizemos com isso', null,
         h('p', null, 'Os temas e termos mais pedidos têm verbete próprio, com explicação em níveis e simulador quando faz sentido:'),
         h('ul', { class: 'painel-lista' }, ['Investimentos', 'Diversificação', 'Orçamento pessoal', 'Inflação', 'Taxa Selic', 'Juros compostos', 'Reserva de emergência', 'Renegociação de dívidas'].map(n => h('li', null, linkConceito(n)))),
-        h('p', null, 'E, como a maior lacuna está entre saber e praticar, o site oferece a trilha ', h('a', { href: '#/trilhas/dividas-sob-controle' }, 'Dívidas sob controle'), ' e as calculadoras de ', h('a', { href: '#/simuladores/reserva' }, 'reserva'), ' e de ', h('a', { href: '#/simuladores/divida' }, 'dívida'), '.'))),
+        h('p', null, 'E, como a maior lacuna está entre saber e praticar, o site oferece a trilha ', h('a', { href: '#/trilhas/dividas-sob-controle' }, 'Dívidas sob controle'), ' e as calculadoras de ', h('a', { href: '#/simuladores/reserva' }, 'reserva'), ' e de ', h('a', { href: '#/simuladores/divida' }, 'dívida'), '. Essas ferramentas ajudam a planejar, mas não garantem a prática: ela depende também de renda, hábito e acesso a crédito.'))),
 
     h('section', { class: 'secao', id: 'p-hipoteses', 'data-ancora': '', 'aria-labelledby': 'tit-hipoteses' },
       h('p', { class: 'sobretitulo' }, 'Hipóteses de trabalho'),
