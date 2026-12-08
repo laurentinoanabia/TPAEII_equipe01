@@ -131,7 +131,7 @@ mark { background: var(--marca-texto); color: inherit; border-radius: 2px; paddi
 .progresso-leitura { height: 3px; background: transparent; }
 .progresso-leitura span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--marca), var(--ouro)); transition: width .1s linear; }
 
-@media (max-width: 80rem) {
+@media (max-width: 92rem) {
   .menu-principal a { padding: .45rem .5rem; }
   .menu-principal a .ic { display: none; }
   .btn-busca span { display: none; }
@@ -523,6 +523,70 @@ details.expansivel > div { padding: 0 1rem 1rem; }
 @media (min-width: 60.01rem) { .pagina-sobre .nesta-pagina { display: none; } }
 @media print { .barra-abas, .nesta-pagina { display: none !important; } }
 
+/* ---------- Painel da pesquisa (dashboard) ---------- */
+.dash-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .85rem; margin: 1.5rem 0 1rem; }
+.kpi { position: relative; overflow: hidden; border: 1px solid var(--linha); border-radius: var(--raio); padding: 1.1rem 1.15rem 1rem; background: var(--superficie); box-shadow: var(--sombra); display: flex; flex-direction: column; gap: .35rem; }
+.kpi::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--kpi-cor, var(--marca)); }
+.kpi .kpi-rot { font-size: .8rem; font-weight: 600; color: var(--tinta-2); line-height: 1.3; display: flex; align-items: center; gap: .45rem; }
+.kpi .kpi-rot .ic { color: var(--kpi-cor, var(--marca)); width: 1.15rem; height: 1.15rem; }
+.kpi .kpi-num { font: 700 2.5rem/1 var(--serif); color: var(--tinta); letter-spacing: -.02em; }
+.kpi .kpi-medidor { height: 6px; border-radius: 999px; background: var(--superficie-2); overflow: hidden; margin: .25rem 0 .1rem; }
+.kpi .kpi-medidor span { display: block; height: 100%; border-radius: 999px; background: var(--kpi-cor, var(--marca)); }
+.kpi .kpi-sub { font-size: .8rem; color: var(--tinta-3); }
+.kpi.principal { background: linear-gradient(135deg, var(--marca) 0%, color-mix(in srgb, var(--marca) 70%, #000) 100%); border-color: transparent; }
+.kpi.principal::before { display: none; }
+.kpi.principal .kpi-rot, .kpi.principal .kpi-sub, .kpi.principal .kpi-num, .kpi.principal .kpi-rot .ic { color: var(--marca-tinta); }
+.kpi.principal .kpi-medidor { background: rgb(255 255 255 / .22); }
+.kpi.principal .kpi-medidor span { background: var(--ambar, #f2b134); }
+
+.dash-bloco { border: 1px solid var(--linha); border-radius: var(--raio); background: var(--superficie); box-shadow: var(--sombra); padding: 1.35rem 1.35rem 1.1rem; margin: 1rem 0; }
+.dash-bloco > h2 { font-size: 1.35rem; margin: 0 0 .25rem; }
+.dash-bloco > .dash-sub { color: var(--tinta-3); font-size: .9rem; margin: 0 0 1rem; }
+.dash-legenda { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-size: .82rem; color: var(--tinta-2); margin: 0 0 .85rem; padding: 0; list-style: none; }
+.dash-legenda li { display: inline-flex; align-items: center; gap: .4rem; }
+.dash-legenda i { width: .8rem; height: .8rem; border-radius: 3px; display: inline-block; }
+
+/* Do saber ao fazer: escada de barras */
+.escada { display: grid; gap: .7rem; }
+.degrau { display: grid; grid-template-columns: minmax(8rem, 15rem) 1fr; gap: .4rem 1rem; align-items: center; }
+.degrau .deg-rot { font-size: .9rem; color: var(--tinta); line-height: 1.3; }
+.degrau .deg-rot small { display: block; color: var(--tinta-3); font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.degrau .deg-linha { display: grid; grid-template-columns: 1fr 4.2rem; gap: .6rem; align-items: center; }
+.degrau .deg-trilho { position: relative; height: 1.5rem; background: var(--superficie-2); border-radius: 4px; overflow: hidden; }
+.degrau .deg-barra { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; transform-origin: left; animation: crescer .8s cubic-bezier(.2,.7,.2,1) both; }
+.degrau .deg-val { font: 700 .95rem/1 var(--mono); color: var(--tinta); text-align: right; white-space: nowrap; }
+@keyframes crescer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 36rem) { .degrau { grid-template-columns: 1fr; } }
+.escada-nota { margin: 1rem 0 0; display: flex; gap: .75rem; align-items: center; background: var(--ouro-suave, var(--superficie-2)); border-radius: var(--raio-p); padding: .75rem 1rem; font-size: .92rem; color: var(--tinta); }
+.escada-nota b { font: 700 1.6rem/1 var(--serif); color: var(--ouro); white-space: nowrap; }
+
+/* Quem respondeu: barras 100% empilhadas */
+.perfil-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1.1rem 1.5rem; }
+.perfil-item h3 { font-size: .95rem; margin: 0 0 .45rem; font-family: var(--sans); font-weight: 650; }
+.empilhada { display: flex; height: 1.6rem; border-radius: 4px; overflow: hidden; gap: 2px; background: var(--superficie); }
+.empilhada span { display: block; height: 100%; }
+.empilhada span:first-child { border-radius: 4px 0 0 4px; } .empilhada span:last-child { border-radius: 0 4px 4px 0; }
+.perfil-item .dash-legenda { margin: .45rem 0 0; }
+.perfil-item .dash-legenda b { font-family: var(--mono); font-weight: 600; color: var(--tinta); }
+
+/* Achados numerados */
+.painel-achado > .sobretitulo .num-achado { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--marca); color: var(--marca-tinta); font: 700 .8rem/1 var(--mono); letter-spacing: 0; }
+.painel-achado > .sobretitulo::before { display: none; }
+.painel-achado { border-top: 1px solid var(--linha); }
+.barras-pesquisa .trilho span { border-radius: 0 4px 4px 0 !important; }
+@media (prefers-reduced-motion: reduce) { .degrau .deg-barra { animation: none; } }
+
+/* ---------- Página Seções ---------- */
+.objetivos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; margin: 1.25rem 0 2.5rem; }
+a.objetivo { display: flex; align-items: center; gap: .85rem; padding: .95rem 1rem; border-radius: var(--raio); border: 1px solid var(--linha); background: var(--superficie); color: var(--tinta); text-decoration: none; font-weight: 600; font-size: .95rem; line-height: 1.3; box-shadow: var(--sombra); transition: border-color var(--dur), transform var(--dur); }
+a.objetivo:hover { border-color: var(--marca); transform: translateY(-2px); }
+a.objetivo .icone-cartao { margin: 0; flex: none; }
+a.objetivo small { display: block; font-weight: 400; color: var(--tinta-3); font-size: .8rem; margin-top: .15rem; }
+a.objetivo .seta { margin-left: auto; color: var(--marca); }
+.secoes-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+.secao-cartao .contagem { font: 700 1.6rem/1 var(--serif); color: var(--marca); }
+.secao-cartao .contagem small { font: 500 .78rem var(--sans); color: var(--tinta-3); margin-left: .35rem; }
+
 /* ---------- Página institucional (Sobre) ---------- */
 .sobre-layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 3rem; align-items: start; }
 @media (max-width: 60rem) { .sobre-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
@@ -640,6 +704,7 @@ details.expansivel > div { padding: 0 1rem 1rem; }
       <span class="marca-texto"><strong id="marca-nome">Glossário da Economia</strong><small id="marca-assinatura">Projeto acadêmico de extensão · UFPB</small></span>
     </a>
     <nav class="menu-principal" id="menu" aria-label="Seções">
+      <a href="#/secoes" data-secao="secoes"><svg class="ic"><use href="#i-menu"/></svg>Seções</a>
       <a href="#/enciclopedia" data-secao="enciclopedia"><svg class="ic"><use href="#i-livro"/></svg>Enciclopédia</a>
       <a href="#/simuladores" data-secao="simuladores"><svg class="ic"><use href="#i-calc"/></svg>Simuladores</a>
       <a href="#/trilhas" data-secao="trilhas"><svg class="ic"><use href="#i-trilha"/></svg>Trilhas</a>
@@ -696,7 +761,7 @@ details.expansivel > div { padding: 0 1rem 1rem; }
   <a href="#/glossario" data-aba="glossario"><svg class="ic"><use href="#i-az"/></svg>Glossário</a>
   <a href="#/trilhas" data-aba="trilhas"><svg class="ic"><use href="#i-trilha"/></svg>Trilhas</a>
   <a href="#/pesquisa" data-aba="pesquisa"><svg class="ic"><use href="#i-lupa-dados"/></svg>Pesquisa</a>
-  <button type="button" id="aba-mais" data-aba="mais" aria-controls="menu" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg>Mais</button>
+  <a href="#/secoes" data-aba="secoes"><svg class="ic"><use href="#i-menu"/></svg>Seções</a>
 </nav>
 
 <script type="module">
@@ -2536,7 +2601,7 @@ function cartaoPainel(titulo, pergunta, corpo, nota) {
 
 function achado(numero, titulo, texto, leitura, ...cartoes) {
   return h('section', { class: 'secao painel-achado', id: 'p-achado-' + numero, 'data-ancora': '', 'aria-labelledby': 'achado-' + numero },
-    h('p', { class: 'sobretitulo' }, `Achado ${numero}`),
+    h('p', { class: 'sobretitulo' }, h('span', { class: 'num-achado', 'aria-hidden': 'true' }, String(numero)), `Achado ${numero}`),
     h('h2', { id: 'achado-' + numero }, titulo),
     h('p', { class: 'lead', style: 'font-size:1.02rem' }, texto),
     h('div', { class: 'grade painel-grade', style: 'margin-top:1rem' }, cartoes),
@@ -2563,12 +2628,57 @@ function paginaPesquisa(main) {
   const usaria = pegar(gl.usaria, 'Sim');
   const curtoNome = (r) => r.replace(/\s*\(b\d.*$/, '');
 
-  const metricas = h('div', { class: 'metricas painel-kpis', id: 'p-resumo', 'data-ancora': '' },
-    [['Sabem o que é reserva de emergência', fmtPct(ac.b1?.pct), true, 'acertaram a definição'],
-     ['Têm reserva que cobre 3 meses ou mais', fmtPct(P.reserva_3meses_pct), false, `${fmtPct(P.reserva_alguma_pct)} têm alguma reserva`],
-     ['Têm dívida no cartão de crédito', fmtPct(cartao.pct), false, 'a dívida mais citada'],
-     ['Usariam o glossário', fmtPct(usaria.pct), false, `mais ${fmtPct(pegar(gl.usaria, 'Talvez').pct)} talvez`]]
-      .map(([rot, val, dest, sub]) => h('div', { class: 'metrica' + (dest ? ' destaque' : '') }, h('small', null, rot), h('b', null, val), h('small', null, sub))));
+  // Indicadores-resumo: número grande + medidor de 0 a 100%
+  const kpi = (rot, ic, pct, sub, cor, principal) => h('div', { class: 'kpi' + (principal ? ' principal' : ''), style: cor ? `--kpi-cor:${cor}` : null },
+    h('span', { class: 'kpi-rot' }, icone(ic), rot),
+    h('span', { class: 'kpi-num' }, fmtPct(pct)),
+    h('span', { class: 'kpi-medidor', role: 'img', 'aria-label': fmtPct(pct) + ' de 100%' }, h('span', { style: `width:${Math.max(0, Math.min(100, pct || 0))}%` })),
+    h('span', { class: 'kpi-sub' }, sub));
+  const metricas = h('div', { class: 'dash-kpis', id: 'p-resumo', 'data-ancora': '' },
+    kpi('Sabem o que é reserva de emergência', 'check', ac.b1?.pct, 'acertaram a definição', null, true),
+    kpi('Têm reserva de 3 meses ou mais', 'escudo', P.reserva_3meses_pct, `${fmtPct(P.reserva_alguma_pct)} têm alguma reserva`, 'var(--s2)'),
+    kpi('Têm dívida no cartão de crédito', 'aviso', cartao.pct, 'a dívida mais citada', 'var(--s4)'),
+    kpi('Usariam o glossário', 'livro', usaria.pct, `mais ${fmtPct(pegar(gl.usaria, 'Talvez').pct)} talvez`, 'var(--s3)'));
+
+  // Do saber ao fazer: uma barra por etapa, conhecimento em azul e prática em laranja
+  const etapas = [
+    ['Conhecimento', 'Sabem o que é reserva de emergência', ac.b1?.pct, 'var(--s1)'],
+    ['Prática', 'Têm alguma reserva (total ou parcial)', P.reserva_alguma_pct, 'var(--s2)'],
+    ['Prática', 'Têm reserva completa', reservaSim.pct, 'var(--s2)'],
+    ['Prática', 'Têm reserva de 3 meses ou mais', P.reserva_3meses_pct, 'var(--s2)'],
+    ['Prática', 'Planejam sempre os gastos do mês', pegar(pr.planeja, 'Sempre').pct, 'var(--s2)'],
+  ];
+  const distancia = (ac.b1?.pct ?? 0) - (P.reserva_3meses_pct ?? 0);
+  const escada = h('section', { class: 'dash-bloco', id: 'p-saber-fazer', 'data-ancora': '', 'aria-labelledby': 'tit-saber-fazer' },
+    h('h2', { id: 'tit-saber-fazer' }, 'Do saber ao fazer'),
+    h('p', { class: 'dash-sub' }, 'Percentual de todos os respondentes em cada etapa.'),
+    h('ul', { class: 'dash-legenda' }, h('li', null, h('i', { style: 'background:var(--s1)' }), 'Conhecimento'), h('li', null, h('i', { style: 'background:var(--s2)' }), 'Prática')),
+    h('div', { class: 'escada', role: 'list' }, etapas.map(([tipo, rot, pct, cor], k) => h('div', { class: 'degrau', role: 'listitem', 'aria-label': `${rot}: ${fmtPct(pct)}`, title: `${rot}: ${fmtPct(pct)}` },
+      h('span', { class: 'deg-rot' }, rot),
+      h('span', { class: 'deg-linha', 'aria-hidden': 'true' },
+        h('span', { class: 'deg-trilho' }, h('span', { class: 'deg-barra', style: `width:${pct || 0}%;background:${cor};animation-delay:${k * 90}ms` })),
+        h('span', { class: 'deg-val' }, fmtPct(pct)))))),
+    h('p', { class: 'escada-nota' }, h('b', null, num(distancia, 1).replace(/,0$/, '') + ' p.p.'), h('span', null, 'separam quem sabe o que é reserva de emergência de quem tem uma reserva de 3 meses ou mais. É a maior lacuna da pesquisa: entre saber e praticar.')));
+
+  // Quem respondeu: barras 100% empilhadas (grupos com menos de 5 pessoas não aparecem separados)
+  const CORES = ['var(--s1)', 'var(--s3)', 'var(--s4)', 'var(--s2)'];
+  const empilhada = (titulo, partes) => {
+    const vis = partes.filter(x => x.pct);
+    return h('div', { class: 'perfil-item' },
+      h('h3', null, titulo),
+      h('div', { class: 'empilhada', role: 'img', 'aria-label': titulo + ': ' + vis.map(x => `${x.rotulo} ${fmtPct(x.pct)}`).join('; ') },
+        vis.map((x, k) => h('span', { style: `width:${x.pct}%;background:${CORES[k]}`, title: `${x.rotulo}: ${fmtPct(x.pct)}` }))),
+      h('ul', { class: 'dash-legenda' }, vis.map((x, k) => h('li', null, h('i', { style: `background:${CORES[k]}` }), x.rotulo + ' ', h('b', null, fmtPct(x.pct))))));
+  };
+  const pf = P.perfil || {};
+  const periodo1 = pegar(pf.periodo || [], '1º ao 4º').pct;
+  const perfil = pf.curso ? h('section', { class: 'dash-bloco', id: 'p-perfil', 'data-ancora': '', 'aria-labelledby': 'tit-perfil' },
+    h('h2', { id: 'tit-perfil' }, 'Quem respondeu'),
+    h('p', { class: 'dash-sub' }, 'Perfil dos respondentes. A amostra é por conveniência: jovem, no início do curso e com pouco mais da metade em Ciências Econômicas.'),
+    h('div', { class: 'perfil-grade' },
+      empilhada('Curso', pf.curso),
+      periodo1 != null ? empilhada('Período', [{ rotulo: '1º ao 4º', pct: periodo1 }, { rotulo: '5º ou mais', pct: Math.round((100 - periodo1) * 10) / 10 }]) : null,
+      empilhada('Ocupação', pf.ocupacao || []))) : null;
 
   const sobreDados = h('div', { class: 'cartao painel-metodo', id: 'p-dados', 'data-ancora': '' },
     h('h2', { id: 'sobre-dados', style: 'font-size:1.25rem' }, 'Sobre estes dados'),
@@ -2636,17 +2746,60 @@ function paginaPesquisa(main) {
         h('tbody', null, P.hipoteses.map(x => h('tr', null, h('td', null, x.hipotese), h('td', null, x.evidencia), h('td', null, x.leitura))))))),
   ];
 
-  const nestaPagina = indicePagina([['p-resumo', 'Resumo'], ['p-dados', 'Sobre os dados'], ['p-achado-1', '1. Conhecimento'], ['p-achado-2', '2. Reserva'], ['p-achado-3', '3. Família'], ['p-achado-4', '4. Economia × demais'], ['p-achado-5', '5. O glossário'], ['p-hipoteses', 'Hipóteses']]);
+  const nestaPagina = indicePagina([['p-resumo', 'Resumo'], ['p-saber-fazer', 'Saber × fazer'], ['p-perfil', 'Quem respondeu'], ['p-dados', 'Sobre os dados'], ['p-achado-1', '1. Conhecimento'], ['p-achado-2', '2. Reserva'], ['p-achado-3', '3. Família'], ['p-achado-4', '4. Economia × demais'], ['p-achado-5', '5. O glossário'], ['p-hipoteses', 'Hipóteses']]);
   main.replaceChildren(h('div', { class: 'container secao' },
     h('p', { class: 'sobretitulo' }, 'Pesquisa · Educação financeira entre estudantes de graduação'),
     h('h1', null, 'Resultados da pesquisa'),
     h('p', { class: 'lead' }, 'O que descobrimos ao perguntar a estudantes de graduação o que sabem e o que fazem com o próprio dinheiro, em especial sobre reserva de emergência, e como é a vida financeira da família. Estes resultados orientam o conteúdo do glossário.'),
     nestaPagina,
     metricas,
+    escada,
+    perfil,
     sobreDados,
     ...conteudo,
     h('p', { class: 'fonte', style: 'margin-top:2rem' }, `Fonte: elaboração própria com dados da pesquisa (Google Forms, ${P.coleta}). Resultados preliminares. Tabelas agregadas e código no `, D.projeto?.repositorio ? h('a', { href: D.projeto.repositorio, target: '_blank', rel: 'noopener' }, 'repositório do projeto') : 'repositório do projeto', '. Veja também ', h('a', { href: '#/sobre?secao=pesquisa' }, 'como a pesquisa foi feita'), '.')));
   nestaPagina.ativar();
+}
+
+// ===== secoes.js =====
+// Página "Seções": guia de navegação. Começa pelo objetivo de quem chega e depois lista todas as seções do site.
+function paginaSecoes(main) {
+  document.title = 'Seções do site – ' + (D.projeto?.nome || 'Glossário da Economia');
+  const temTrilha = (id) => (D.trilhas || []).some(t => t.id === id);
+  const temSim = (id) => SIMULADORES.some(x => x.id === id);
+  const objetivos = [
+    ['escudo', 'Quero montar minha reserva de emergência', 'Calcule quanto guardar e onde', temSim('reserva') ? '#/simuladores/reserva' : '#/simuladores'],
+    ['aviso', 'Quero sair das dívidas', 'Trilha passo a passo e custo da dívida', temTrilha('dividas-sob-controle') ? '#/trilhas/dividas-sob-controle' : '#/trilhas'],
+    ['casa', 'Quero organizar meu orçamento', 'Primeiros passos com o dinheiro do dia a dia', temTrilha('primeiros-passos') ? '#/trilhas/primeiros-passos' : '#/trilhas'],
+    ['carrinho', 'Quero entender inflação, juros e Selic', 'Explicações sem mistério', temTrilha('inflacao-e-juros') ? '#/trilhas/inflacao-e-juros' : '#/trilhas'],
+    ['investidor', 'Quero começar a investir', 'Conceitos e simulador de investimentos', temTrilha('investidor-iniciante') ? '#/trilhas/investidor-iniciante' : '#/trilhas'],
+    ['az', 'Procuro o significado de um termo', 'Glossário de A a Z, com busca', '#/glossario'],
+    ['quiz', 'Quero testar o que sei', 'Perguntas com explicação da resposta', '#/quiz'],
+    ['lupa-dados', 'Quero ver o que a pesquisa descobriu', 'Resultados com estudantes de graduação', '#/pesquisa'],
+  ];
+  const nVerbetes = D.verbetes.length, nTrilhas = (D.trilhas || []).length, nQuiz = (D.quiz || []).length;
+  const secoes = [
+    ['az', 'Glossário A–Z', 'Todos os termos em ordem alfabética, com definição curta e link para a explicação completa.', '#/glossario', nVerbetes, 'termos'],
+    ['livro', 'Enciclopédia', 'Os mesmos termos organizados por tema, com explicações em níveis, do básico ao avançado.', '#/enciclopedia', (D.temas || []).length, 'temas'],
+    ['trilha', 'Trilhas', 'Sequências de leitura para aprender um assunto do começo ao fim.', '#/trilhas', nTrilhas, 'trilhas'],
+    ['calc', 'Simuladores', 'Calculadoras de reserva, dívida, juros, inflação e investimentos com valores que você muda.', '#/simuladores', SIMULADORES.length, 'simuladores'],
+    ['quiz', 'Quiz', 'Perguntas por tema e nível, com a explicação de cada resposta.', '#/quiz', nQuiz, 'perguntas'],
+    ['lupa-dados', 'Pesquisa', 'O que estudantes de graduação sabem e praticam de educação financeira.', '#/pesquisa', 5, 'achados'],
+    ['equipe', 'Sobre', 'Quem fez o site, a demanda do CORECON-PB, metodologia e fontes.', '#/sobre', null, ''],
+  ];
+  main.replaceChildren(h('div', { class: 'container secao' },
+    h('p', { class: 'sobretitulo' }, 'Navegação'),
+    h('h1', null, 'Seções do site'),
+    h('p', { class: 'lead' }, 'Escolha pelo que você quer resolver, ou vá direto a uma das seções.'),
+    h('h2', { style: 'margin-top:1.75rem' }, 'Por onde começar'),
+    h('div', { class: 'objetivos' }, objetivos.map(([ic, t, sub, href]) => h('a', { class: 'objetivo', href },
+      h('span', { class: 'icone-cartao' }, icone(ic)), h('span', null, t, h('small', null, sub)), icone('seta', 'ic seta')))),
+    h('h2', null, 'Todas as seções'),
+    h('div', { class: 'secoes-grade' }, secoes.map(([ic, t, desc, href, n, unid]) => h('a', { class: 'cartao secao-cartao', href },
+      h('span', { class: 'icone-cartao' }, icone(ic)),
+      h('h3', null, t),
+      h('p', null, desc),
+      h('div', { class: 'rodape-cartao' }, n ? h('span', { class: 'contagem' }, String(n), h('small', null, unid)) : h('span'), icone('seta', 'ic seta')))))));
 }
 
 // ===== app.js =====
@@ -2670,6 +2823,7 @@ let TITULO = 'Glossário da Economia – projeto acadêmico de extensão';
 // #/trilhas[/<id>]        trilhas de aprendizagem
 // #/quiz                  quiz
 // #/pesquisa              resultados do questionário (painel)
+// #/secoes                guia das seções do site (por onde começar)
 // #/sobre                 metodologia e fontes
 // Links antigos continuam valendo: #juros → conceito; ?q=…&tema=… → glossário.
 function rota() {
@@ -2695,7 +2849,7 @@ function navegar() {
   if (mesmaPagina) return;
   document.title = TITULO;
   fecharMenu();
-  const aba = { inicio: 'inicio', glossario: 'glossario', conceito: 'glossario', enciclopedia: 'glossario', trilhas: 'trilhas', pesquisa: 'pesquisa' }[r.secao] || 'mais';
+  const aba = { inicio: 'inicio', glossario: 'glossario', conceito: 'glossario', enciclopedia: 'glossario', trilhas: 'trilhas', pesquisa: 'pesquisa' }[r.secao] || 'secoes';
   document.querySelectorAll('.barra-abas [data-aba]').forEach(a => {
     const ativa = a.dataset.aba === aba;
     if (a.tagName === 'A') { if (ativa) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
@@ -2715,6 +2869,7 @@ function navegar() {
       case 'quiz': paginaQuiz(main, r.params); break;
       case 'sobre': paginaSobre(main, r.params); break;
       case 'pesquisa': paginaPesquisa(main); break;
+      case 'secoes': paginaSecoes(main); break;
       default: main.replaceChildren(h('div', { class: 'estreito secao' }, h('h1', null, 'Página não encontrada'), h('p', null, h('a', { href: '#/' }, 'Voltar ao início'))));
     }
   } catch (e) {
