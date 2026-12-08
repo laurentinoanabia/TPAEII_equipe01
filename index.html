@@ -129,7 +129,7 @@ mark { background: var(--marca-texto); color: inherit; border-radius: 2px; paddi
 .btn-icone:hover { background: var(--superficie-2); border-color: var(--linha); }
 .btn-menu { display: none; }
 .progresso-leitura { height: 3px; background: transparent; }
-.progresso-leitura span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--marca), var(--ouro)); transition: width .1s linear; }
+.progresso-leitura span { display: block; height: 100%; width: 0; background: var(--marca); transition: width .1s linear; }
 
 @media (max-width: 92rem) {
   .menu-principal a { padding: .45rem .5rem; }
@@ -206,9 +206,7 @@ a.cartao:hover .seta { transform: translateX(3px); }
 .botao[aria-pressed="true"] { background: var(--marca-suave); color: var(--marca); border-color: var(--marca); }
 
 /* ---------- Início ---------- */
-.heroi { position: relative; overflow: hidden; border-bottom: 1px solid var(--linha); background:
-  radial-gradient(60rem 30rem at 90% -10%, color-mix(in srgb, var(--marca) 14%, transparent), transparent 60%),
-  radial-gradient(40rem 20rem at -10% 110%, color-mix(in srgb, var(--ouro) 12%, transparent), transparent 60%); }
+.heroi { position: relative; overflow: hidden; border-bottom: 1px solid var(--linha); background: var(--papel); }
 .heroi .container { display: grid; gap: 2rem; padding-top: 3.5rem; padding-bottom: 3rem; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; }
 @media (max-width: 56rem) { .heroi .container { grid-template-columns: 1fr; padding-top: 2.25rem; } }
 .heroi h1 em { font-style: italic; color: var(--marca); }
@@ -225,10 +223,32 @@ a.cartao:hover .seta { transform: translateX(3px); }
 .painel-corpo { padding: 1.1rem; }
 .indicadores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--linha); border-top: 1px solid var(--linha); }
 .indicador { background: var(--superficie); padding: .9rem 1.1rem; }
+.indicadores > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.aviso-indicadores { display: flex; gap: .55rem; align-items: flex-start; margin: 0; padding: .7rem 1.1rem; font-size: .8rem; line-height: 1.45; color: var(--tinta); background: var(--ouro-suave); border-top: 1px solid var(--linha); }
+.aviso-indicadores .ic { color: var(--ouro); margin-top: .1rem; }
+.faixa-indicadores .item.alerta small { color: #ffd98a; }
 .indicador small { display: block; font-size: .74rem; color: var(--tinta-3); }
 .indicador b { font: 600 1.45rem/1.15 var(--serif); display: block; margin: .15rem 0; }
 .indicador span { font-size: .72rem; color: var(--tinta-3); }
 .nota-fonte { font-size: .75rem; color: var(--tinta-3); padding: .75rem 1.1rem; border-top: 1px solid var(--linha); margin: 0; }
+
+/* Temas essenciais e passos de uso (início) */
+.essenciais { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.cartao.essencial { display: flex; flex-direction: column; border-top: 3px solid var(--marca); }
+.cartao.essencial h3 { font-size: 1.2rem; }
+.lista-links { list-style: none; margin: auto 0 0; padding: .6rem 0 0; border-top: 1px solid var(--linha); display: grid; gap: .1rem; font-size: .88rem; }
+.lista-links a { display: block; padding: .35rem 0; text-decoration: none; font-weight: 600; }
+.lista-links a:hover { text-decoration: underline; }
+.passos-uso { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); border-top: 2px solid var(--tinta); border-bottom: 1px solid var(--linha); }
+.passos-uso li + li { border-left: 1px solid var(--linha); }
+@media (max-width: 56rem) { .passos-uso li + li { border-left: 0; border-top: 1px solid var(--linha); } }
+.passos-uso a { display: grid; grid-template-columns: auto 1fr; gap: .1rem .85rem; padding: 1rem 1rem 1rem 0; color: inherit; text-decoration: none; height: 100%; }
+.passos-uso li + li a { padding-left: 1rem; }
+@media (max-width: 56rem) { .passos-uso li + li a { padding-left: 0; } }
+.passos-uso .passo-num { grid-row: span 2; font: 600 1.5rem/1 var(--serif); color: var(--ouro); }
+.passos-uso strong { font-size: .98rem; }
+.passos-uso a > span:last-child { font-size: .84rem; color: var(--tinta-3); }
+.passos-uso a:hover strong { color: var(--marca); text-decoration: underline; }
 
 /* ---------- Enciclopédia ---------- */
 .categoria-bloco { margin-bottom: 2.5rem; }
@@ -533,7 +553,7 @@ details.expansivel > div { padding: 0 1rem 1rem; }
 .kpi .kpi-medidor { height: 6px; border-radius: 999px; background: var(--superficie-2); overflow: hidden; margin: .25rem 0 .1rem; }
 .kpi .kpi-medidor span { display: block; height: 100%; border-radius: 999px; background: var(--kpi-cor, var(--marca)); }
 .kpi .kpi-sub { font-size: .8rem; color: var(--tinta-3); }
-.kpi.principal { background: linear-gradient(135deg, var(--marca) 0%, color-mix(in srgb, var(--marca) 70%, #000) 100%); border-color: transparent; }
+.kpi.principal { background: var(--marca); border-color: transparent; }
 .kpi.principal::before { display: none; }
 .kpi.principal .kpi-rot, .kpi.principal .kpi-sub, .kpi.principal .kpi-num, .kpi.principal .kpi-rot .ic { color: var(--marca-tinta); }
 .kpi.principal .kpi-medidor { background: rgb(255 255 255 / .22); }
@@ -545,6 +565,11 @@ details.expansivel > div { padding: 0 1rem 1rem; }
 .dash-legenda { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; font-size: .82rem; color: var(--tinta-2); margin: 0 0 .85rem; padding: 0; list-style: none; }
 .dash-legenda li { display: inline-flex; align-items: center; gap: .4rem; }
 .dash-legenda i { width: .8rem; height: .8rem; border-radius: 3px; display: inline-block; }
+
+.metodo-resumo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0; margin: 1.25rem 0 0; border-top: 2px solid var(--tinta); border-bottom: 1px solid var(--linha); }
+.metodo-resumo > div { padding: .75rem 1rem .75rem 0; }
+.metodo-resumo dt { font: 600 .68rem/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-3); }
+.metodo-resumo dd { margin: .25rem 0 0; font-size: .88rem; line-height: 1.4; color: var(--tinta); }
 
 /* Do saber ao fazer: escada de barras */
 .escada { display: grid; gap: .7rem; }
@@ -2165,6 +2190,13 @@ function cartaoConceito(v, extra = '') {
       v.aprofundamento ? h('span', null, `${Object.keys(v.aprofundamento).length} níveis`) : null));
 }
 
+// Depois da data de revisão (ex.: dia de reunião do Copom), avisa que os valores podem ter mudado.
+function indicadoresVencidos() {
+  const ind = D.indicadores, d = ind?.revisar_a_partir_de;
+  if (!d || !ind.aviso_revisao) return false;
+  return new Date().toISOString().slice(0, 10) >= d;
+}
+
 function painelIndicadores() {
   const ind = D.indicadores;
   if (!ind || !ind.itens?.length) return null;
@@ -2172,6 +2204,7 @@ function painelIndicadores() {
     h('div', { class: 'painel-topo' }, h('strong', null, 'Indicadores de referência'), h('span', null, 'Atualizado em ' + ind.atualizado_em)),
     h('div', { class: 'indicadores' }, ind.itens.map(i => h('a', { class: 'indicador', href: i.conceito ? '#/conceito/' + slug(i.conceito) : null, style: 'text-decoration:none;color:inherit' },
       h('small', null, i.nome), h('b', null, i.valor), h('span', null, `${i.referencia} · ${i.fonte}`)))),
+    indicadoresVencidos() ? h('p', { class: 'aviso-indicadores', role: 'note' }, icone('aviso'), h('span', null, ind.aviso_revisao)) : null,
     h('p', { class: 'nota-fonte' }, ind.nota));
 }
 
@@ -2184,6 +2217,23 @@ function paginaInicio(main) {
   entrada.addEventListener('focus', () => { document.dispatchEvent(new CustomEvent('abrir-busca', { detail: entrada.value })); entrada.blur(); });
 
   const destaques = ['divida', 'reserva', 'juros-compostos', 'inflacao', 'juros-reais', 'selic'].map(id => porId.get(id)).filter(Boolean);
+  // Temas prioritários do projeto (orientados pela pesquisa): cada cartão leva ao conceito e à prática
+  const lnk = (rot, href) => h('li', null, h('a', { href }, rot, ' →'));
+  const conceitoOu = (nome, rot) => { const v = achar(slug(nome)); return v ? lnk(rot || v.termo, '#/conceito/' + v.slug) : null; };
+  const trilhaOu = (id, rot) => (D.trilhas.some(t => t.id === id) ? lnk(rot, '#/trilhas/' + id) : null);
+  const simOu = (id, rot) => (porId.get(id) ? lnk(rot, '#/simuladores/' + id) : null);
+  const essenciais = [
+    ['casa', 'Orçamento', 'Saiba quanto entra, quanto sai e para onde vai o dinheiro do mês.', [conceitoOu('Orçamento pessoal', 'O que é orçamento pessoal'), conceitoOu('Despesas fixas e variáveis'), trilhaOu('primeiros-passos', 'Trilha Primeiros passos')]],
+    ['aviso', 'Dívidas', 'Entenda quanto uma dívida custa de verdade e como sair das mais caras.', [simOu('divida', 'Calcule o custo de uma dívida'), conceitoOu('Dívida barata e dívida cara'), trilhaOu('dividas-sob-controle', 'Trilha Dívidas sob controle')]],
+    ['alvo', 'Planejamento financeiro', 'Defina prioridades e mantenha as parcelas dentro do que a renda suporta.', [conceitoOu('Comprometimento de renda'), conceitoOu('Educação financeira'), lnk('Todos os conceitos do tema', '#/enciclopedia?tema=' + encodeURIComponent('Planejamento financeiro'))]],
+    ['escudo', 'Reserva de emergência', 'Quanto guardar para imprevistos, em quanto tempo e onde deixar o dinheiro.', [simOu('reserva', 'Calcule a sua reserva'), conceitoOu('Reserva de emergência', 'O que é e onde guardar'), conceitoOu('Liquidez')]],
+  ];
+  const passos = [
+    ['busca', 'Encontre um termo', 'Digite na busca ou abra o glossário de A a Z.', '#/glossario'],
+    ['trilha', 'Siga uma trilha', 'Conceitos em ordem, do básico ao avançado.', '#/trilhas'],
+    ['calc', 'Simule cenários', 'Mude os valores e veja o efeito na hora.', '#/simuladores'],
+    ['quiz', 'Teste o que aprendeu', 'Perguntas com explicação de cada resposta.', '#/quiz'],
+  ];
   main.replaceChildren(
     h('section', { class: 'heroi' }, h('div', { class: 'container' },
       h('div', null,
@@ -2193,10 +2243,22 @@ function paginaInicio(main) {
         h('label', { class: 'heroi-busca' }, icone('busca'), entrada, h('a', { class: 'botao pequeno', href: '#/enciclopedia' }, 'Explorar')),
         h('div', { class: 'heroi-numeros' },
           h('div', null, h('b', null, total), h('span', null, 'termos e conceitos')),
-          h('div', null, h('b', null, completos), h('span', null, 'em 7 níveis')),
+          h('div', null, h('b', null, completos), h('span', null, 'explicados em 7 níveis')),
           h('div', null, h('b', null, SIMULADORES.length), h('span', null, 'simuladores')),
           h('div', null, h('b', null, D.quiz.length), h('span', null, 'perguntas de quiz')))),
       painelIndicadores())),
+
+    h('section', { class: 'container secao', 'aria-labelledby': 'essencial-t' },
+      h('div', { class: 'cabeca-secao' }, h('div', null, h('p', { class: 'sobretitulo' }, 'Comece pelo essencial'), h('h2', { id: 'essencial-t' }, 'Os quatro temas que mais pesam no dia a dia')),
+        h('a', { href: '#/pesquisa' }, 'Por que estes temas? Veja a pesquisa →')),
+      h('div', { class: 'grade essenciais' }, essenciais.map(([ic, t, d, links]) => h('article', { class: 'cartao essencial revelar' },
+        h('div', { class: 'icone-cartao' }, icone(ic)), h('h3', null, t), h('p', null, d), h('ul', { class: 'lista-links' }, links.filter(Boolean)))))),
+
+    h('section', { class: 'container secao', 'aria-labelledby': 'como-usar-t' },
+      h('h2', { id: 'como-usar-t', class: 'vh' }, 'Como usar a plataforma'),
+      h('ol', { class: 'passos-uso' }, passos.map(([ic, t, d, href], i) => h('li', null,
+        h('a', { href, onclick: ic === 'busca' ? (e) => { e.preventDefault(); document.dispatchEvent(new CustomEvent('abrir-busca')); } : null },
+          h('span', { class: 'passo-num', 'aria-hidden': 'true' }, String(i + 1).padStart(2, '0')), h('strong', null, t), h('span', null, d)))))),
 
     h('section', { class: 'container secao' },
       h('div', { class: 'cabeca-secao' }, h('div', null, h('p', { class: 'sobretitulo' }, 'Por onde começar'), h('h2', null, 'Trilhas de aprendizagem')),
@@ -2635,10 +2697,10 @@ function paginaPesquisa(main) {
     h('span', { class: 'kpi-medidor', role: 'img', 'aria-label': fmtPct(pct) + ' de 100%' }, h('span', { style: `width:${Math.max(0, Math.min(100, pct || 0))}%` })),
     h('span', { class: 'kpi-sub' }, sub));
   const metricas = h('div', { class: 'dash-kpis', id: 'p-resumo', 'data-ancora': '' },
-    kpi('Sabem o que é reserva de emergência', 'check', ac.b1?.pct, 'acertaram a definição', null, true),
-    kpi('Têm reserva de 3 meses ou mais', 'escudo', P.reserva_3meses_pct, `${fmtPct(P.reserva_alguma_pct)} têm alguma reserva`, 'var(--s2)'),
-    kpi('Têm dívida no cartão de crédito', 'aviso', cartao.pct, 'a dívida mais citada', 'var(--s4)'),
-    kpi('Usariam o glossário', 'livro', usaria.pct, `mais ${fmtPct(pegar(gl.usaria, 'Talvez').pct)} talvez`, 'var(--s3)'));
+    kpi('Sabem o que é reserva de emergência', 'check', ac.b1?.pct, 'dos respondentes acertaram a definição', null, true),
+    kpi('Têm reserva de 3 meses ou mais', 'escudo', P.reserva_3meses_pct, `dos respondentes; ${fmtPct(P.reserva_alguma_pct)} têm alguma reserva`, 'var(--s2)'),
+    kpi('Têm dívida no cartão de crédito', 'aviso', cartao.pct, 'dos respondentes; a dívida mais citada', 'var(--s2)'),
+    kpi('Usariam o glossário', 'livro', usaria.pct, `dos respondentes; mais ${fmtPct(pegar(gl.usaria, 'Talvez').pct)} responderam talvez`, null));
 
   // Do saber ao fazer: uma barra por etapa, conhecimento em azul e prática em laranja
   const etapas = [
@@ -2658,7 +2720,7 @@ function paginaPesquisa(main) {
       h('span', { class: 'deg-linha', 'aria-hidden': 'true' },
         h('span', { class: 'deg-trilho' }, h('span', { class: 'deg-barra', style: `width:${pct || 0}%;background:${cor};animation-delay:${k * 90}ms` })),
         h('span', { class: 'deg-val' }, fmtPct(pct)))))),
-    h('p', { class: 'escada-nota' }, h('b', null, num(distancia, 1).replace(/,0$/, '') + ' p.p.'), h('span', null, 'separam quem sabe o que é reserva de emergência de quem tem uma reserva de 3 meses ou mais. É a maior lacuna da pesquisa: entre saber e praticar.')));
+    h('p', { class: 'escada-nota' }, h('b', null, num(distancia, 1).replace(/,0$/, '') + ' p.p.'), h('span', null, `é a diferença entre a proporção de respondentes que sabe o que é reserva de emergência (${fmtPct(ac.b1?.pct)}) e a proporção que tem reserva de 3 meses ou mais (${fmtPct(P.reserva_3meses_pct)}). É a maior distância da pesquisa entre saber e praticar. As duas medidas são sobre todos os respondentes, mas não são as mesmas pessoas acompanhadas em etapas.`)));
 
   // Quem respondeu: barras 100% empilhadas (grupos com menos de 5 pessoas não aparecem separados)
   const CORES = ['var(--s1)', 'var(--s3)', 'var(--s4)', 'var(--s2)'];
@@ -2680,14 +2742,20 @@ function paginaPesquisa(main) {
       periodo1 != null ? empilhada('Período', [{ rotulo: '1º ao 4º', pct: periodo1 }, { rotulo: '5º ou mais', pct: Math.round((100 - periodo1) * 10) / 10 }]) : null,
       empilhada('Ocupação', pf.ocupacao || []))) : null;
 
+  const metodoResumo = h('dl', { class: 'metodo-resumo', 'aria-label': 'A pesquisa em resumo' },
+    [['Instrumento', 'Questionário on-line, anônimo e voluntário (29 perguntas)'], ['Público', 'Estudantes de graduação, maiores de 18 anos'], ['Coleta', P.coleta],
+     ['Amostra', 'Por conveniência: descreve quem respondeu, sem generalizar'], ['Base dos percentuais', 'Todos os respondentes, salvo quando o gráfico indica um subgrupo']]
+      .map(([a, b]) => h('div', null, h('dt', null, a), h('dd', null, b))));
+
   const sobreDados = h('div', { class: 'cartao painel-metodo', id: 'p-dados', 'data-ancora': '' },
     h('h2', { id: 'sobre-dados', style: 'font-size:1.25rem' }, 'Sobre estes dados'),
     h('ul', null,
       h('li', null, `${P.instrumento}, respondido por estudantes de graduação entre ${P.coleta}. A amostra é pequena e por conveniência (divulgação em turmas e grupos): os percentuais descrevem quem respondeu e não representam todos os universitários. Diferenças de poucos pontos percentuais entre grupos não devem ser lidas como diferenças reais.`),
       h('li', null, 'Perfil: a maioria está no início do curso e tem de 18 a 20 anos; pouco mais da metade cursa Ciências Econômicas. Os "demais cursos" reúnem Administração, Ciências Contábeis e outros cursos, com poucos respondentes cada.'),
-      h('li', null, 'O formulário teve a redação de algumas opções ajustada no início da coleta; a maior parte das respostas veio da segunda versão. As duas versões foram compatibilizadas, mas a pergunta sobre onde guardar a reserva deve ser lida com cautela.'),
+      h('li', null, 'Entre 2 e 5 de novembro, a redação de algumas alternativas foi ajustada: na pergunta sobre ocupação, na definição de reserva de emergência e na pergunta sobre onde guardar a reserva. A maior parte das respostas veio da segunda versão. As duas versões foram compatibilizadas, mas os resultados dessas perguntas, em especial onde guardar a reserva, devem ser lidos com cautela. Por isso essa pergunta não entra na nota de 0 a 4.'),
       h('li', null, 'Grupos muito pequenos (menos de 5 pessoas) aparecem como "—", sem percentual, para proteger o anonimato.'),
-      h('li', null, h('strong', null, 'Os resultados mostram associações, não causas.'), ' As respostas são autodeclaradas e coletadas uma única vez; o que se diz sobre a família é a percepção do estudante. Os testes estatísticos citados são exploratórios.')));
+      h('li', null, h('strong', null, 'Os resultados mostram associações, não causas.'), ' As respostas são autodeclaradas e coletadas uma única vez; o que se diz sobre a família é a percepção do estudante. Os testes estatísticos citados são exploratórios: com amostra pequena, um p-valor alto não prova que não há diferença, só que a amostra não permite detectá-la.'),
+      h('li', null, 'Por decisão da equipe, o painel mostra só percentuais. O número de respostas e as contagens estão no relatório técnico da pesquisa.')));
 
   const conteudo = [
     achado(1, 'Os conceitos básicos são conhecidos; juros compostos e onde guardar a reserva concentram os erros',
@@ -2704,16 +2772,16 @@ function paginaPesquisa(main) {
       'Ter acertado as perguntas de conhecimento não diferencia quem tem reserva de quem não tem. Já os hábitos andam juntos: quem poupa todo mês e quem planeja os gastos relata ter reserva com mais frequência. Isso é associação: renda, idade e apoio da família podem influenciar tudo ao mesmo tempo.',
       cartaoPainel('Tem reserva de emergência?', 'Percentual de todos os respondentes.', barrasPesquisa(pr.tem_reserva)),
       cartaoPainel('Quantos meses a reserva cobre', `Só quem tem reserva total ou parcial (${fmtPct(P.reserva_alguma_pct)} dos respondentes).`, barrasPesquisa(pr.cobertura)),
-      cartaoPainel('Planeja os gastos do mês?', null, barrasPesquisa(pr.planeja)),
+      cartaoPainel('Planeja os gastos do mês?', 'Percentual de todos os respondentes.', barrasPesquisa(pr.planeja)),
       cartaoPainel('Dívidas hoje', 'Pode marcar mais de uma; os percentuais não somam 100%.', barrasPesquisa(pr.dividas, { cor: 'var(--s4)' }))),
 
     achado(3, 'Quando a família tem reserva, o estudante relata ter reserva com mais frequência',
-      `Entre os estudantes que dizem que a família tem reserva, ${fmtPct(pegar(fa.reserva_estudante, 'Família tem reserva').pct)} têm alguma reserva. Quando a família conversa sobre dinheiro com frequência, ${fmtPct(pegar(fa.poupa_por_conversa, 'Conversam frequentemente').pct)} poupam todo mês, contra ${fmtPct(pegar(fa.poupa_por_conversa, 'Conversam às vezes').pct)} quando a conversa é só às vezes.`,
+      `Entre os estudantes que dizem que a família tem reserva, ${fmtPct(pegar(fa.reserva_estudante, 'Família tem reserva').pct)} têm alguma reserva, contra ${fmtPct(pegar(fa.reserva_estudante, 'Não sabe se a família tem').pct)} entre os que não sabem se a família tem (o grupo cuja família não tem reserva é pequeno demais para ser mostrado). Quando a família conversa sobre dinheiro com frequência, ${fmtPct(pegar(fa.poupa_por_conversa, 'Conversam frequentemente').pct)} poupam todo mês, contra ${fmtPct(pegar(fa.poupa_por_conversa, 'Conversam às vezes').pct)} quando a conversa é só às vezes.`,
       'O padrão é compatível com a ideia de que hábitos financeiros se aprendem em casa, mas não prova esse efeito: a reserva da família e a do estudante podem ter a mesma origem (por exemplo, a renda da família), e as duas informações vêm do mesmo respondente. A conversa em casa não aparece ligada a mais acertos nas perguntas de conhecimento.',
       cartaoPainel('Estudante com alguma reserva, segundo a família', 'Percentual dentro de cada grupo.', barrasPesquisa(fa.reserva_estudante, { cor: 'var(--s3)' })),
       cartaoPainel('Estudante que poupa todo mês, segundo a conversa em casa', 'Percentual dentro de cada grupo.', barrasPesquisa(fa.poupa_por_conversa, { cor: 'var(--s3)' })),
-      cartaoPainel('A família tem reserva?', 'Relato do estudante.', barrasPesquisa(fa.reserva)),
-      cartaoPainel('A família controla o orçamento?', 'Relato do estudante.', barrasPesquisa(fa.orcamento))),
+      cartaoPainel('A família tem reserva?', 'Percentual de todos os respondentes, segundo o relato do estudante.', barrasPesquisa(fa.reserva)),
+      cartaoPainel('A família controla o orçamento?', 'Percentual de todos os respondentes, segundo o relato do estudante.', barrasPesquisa(fa.orcamento))),
 
     achado(4, 'Cursar Economia não está associado a mais acertos, mas a mais autoconfiança',
       `A nota média é praticamente igual entre Ciências Econômicas e os demais cursos (${P.curso.map(c => num(c.escore, 2)).join(' × ')} de 4). Quem cursa Economia se avalia melhor (${P.curso.map(c => num(c.autoavaliacao, 2)).join(' × ')}, numa escala de 1 a 5) e acerta mais a pergunta sobre onde guardar a reserva.`,
@@ -2725,7 +2793,7 @@ function paginaPesquisa(main) {
             h('tr', null, h('td', null, 'Nota média (0 a 4)'), ...P.curso.map(c => h('td', null, num(c.escore, 2)))),
             h('tr', null, h('td', null, 'Autoavaliação (1 a 5)'), ...P.curso.map(c => h('td', null, num(c.autoavaliacao, 2)))),
             h('tr', null, h('td', null, 'Acerta onde guardar a reserva'), h('td', null, fmtPct(ac.b7?.economia)), h('td', null, fmtPct(ac.b7?.demais))))),
-        `Teste de Mann-Whitney (exploratório): nota, p = ${num(P.curso_p.escore, 3)}; autoavaliação, p = ${num(P.curso_p.autoavaliacao, 3)}.`)),
+        `Teste de Mann-Whitney (exploratório): nota, p = ${num(P.curso_p.escore, 3)}; autoavaliação, p = ${num(P.curso_p.autoavaliacao, 3)}. A pergunta sobre onde guardar a reserva mudou de redação durante a coleta: compare essa linha com cautela.`)),
 
     achado(5, 'Há interesse pelo glossário, com prioridade para investimentos, inflação e orçamento',
       `Investimentos é o tema mais pedido (${fmtPct(pegar(gl.temas, 'Investimentos').pct)}), seguido de inflação e Selic. O termo que mais gente quer ver explicado é orçamento pessoal. A internet e as redes sociais são a fonte de contato com educação financeira mais citada (${fmtPct(pegar(gl.contato, 'Internet e redes sociais').pct)}).`,
@@ -2751,6 +2819,7 @@ function paginaPesquisa(main) {
     h('p', { class: 'sobretitulo' }, 'Pesquisa · Educação financeira entre estudantes de graduação'),
     h('h1', null, 'Resultados da pesquisa'),
     h('p', { class: 'lead' }, 'O que descobrimos ao perguntar a estudantes de graduação o que sabem e o que fazem com o próprio dinheiro, em especial sobre reserva de emergência, e como é a vida financeira da família. Estes resultados orientam o conteúdo do glossário.'),
+    metodoResumo,
     nestaPagina,
     metricas,
     escada,
@@ -2927,7 +2996,8 @@ function faixaIndicadores() {
   if (!ind?.itens?.length) { f.hidden = true; return; }
   f.replaceChildren(...ind.itens.map(i => h('a', { class: 'item', href: i.conceito ? '#/conceito/' + slug(i.conceito) : '#/sobre', title: `${i.referencia} · Fonte: ${i.fonte}` },
     h('span', null, i.curto || i.nome), h('b', null, i.valor), h('small', null, i.referencia))),
-    h('a', { class: 'item', href: '#/sobre' }, h('small', null, `Conferido em ${ind.atualizado_em} · fontes oficiais`)));
+    h('a', { class: 'item' + (indicadoresVencidos() ? ' alerta' : ''), href: '#/sobre?secao=metodologia', title: indicadoresVencidos() ? ind.aviso_revisao : null },
+      h('small', null, indicadoresVencidos() ? `Conferido em ${ind.atualizado_em} · valores podem ter mudado` : `Conferido em ${ind.atualizado_em} · fontes oficiais`)));
 }
 
 const barraLeitura = document.querySelector('#progresso-leitura span');

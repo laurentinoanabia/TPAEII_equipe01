@@ -1,6 +1,7 @@
 {
+  "_leia_me": "Faixa de indicadores do site. Atualize à mão, com fonte e data. Depois de \"revisar_a_partir_de\", o site mostra o \"aviso_revisao\" até alguém conferir os valores, mudar atualizado_em e a data de revisão.",
   "atualizado_em": "10/11/2026",
-  "nota": "Selic e meta de inflação: comunicado do Copom (Banco Central). IPCA-15: IBGE. Famílias endividadas: Peic/CNC, divulgada em 05/11/2026. Valores conferidos em 10/11/2026 e 25/11/2026. Indicadores mudam: confira sempre a fonte original. Para atualizar, edite data/indicadores.json.",
+  "nota": "Selic e meta de inflação: comunicado do Copom (Banco Central). IPCA-15: IBGE. Famílias endividadas: Peic/CNC, divulgada em 05/11/2026. Valores conferidos em 10/11/2026 e 25/11/2026. Indicadores mudam: confira sempre a fonte original.",
   "itens": [
     {
       "nome": "Meta da taxa Selic",
@@ -42,5 +43,7 @@
       "fonte": "Banco Central do Brasil",
       "conceito": "Copom"
     }
-  ]
+  ],
+  "revisar_a_partir_de": "2026-12-09",
+  "aviso_revisao": "O Copom se reuniu em 8 e 9/12/2026. A Selic mostrada é a da decisão de 04/11/2026 e pode ter mudado: confira o valor atual no site do Banco Central."
 }
