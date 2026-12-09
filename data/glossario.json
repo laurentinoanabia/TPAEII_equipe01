@@ -725,6 +725,89 @@
     }
   },
   {
+    "termo": "Conselho Regional de Economia (CORECON)",
+    "tema": "Profissão de economista",
+    "subtema": "Conselhos profissionais",
+    "nivel": "Básico",
+    "definicao": "Autarquia que registra e fiscaliza o exercício da profissão de economista na sua área de jurisdição. Os Conselhos Regionais de Economia formam, com o Conselho Federal de Economia (COFECON), o sistema de conselhos que regulamenta a profissão no Brasil.",
+    "exemplo": "Quem se forma em Ciências Econômicas e vai exercer a profissão de economista pede o registro no CORECON da sua região. O Conselho expede a carteira profissional e passa a fiscalizar esse exercício.",
+    "importa": "Garante que quem se apresenta como economista tenha a formação exigida em lei e responda pela sua conduta profissional. Para quem estuda Economia, é onde será feito o registro depois da graduação.",
+    "relacionados": [
+      "Conselho Regional de Economia da Paraíba (CORECON-PB)"
+    ],
+    "fonte": "Lei nº 1.411/1951 (redação da Lei nº 6.021/1974); Lei nº 6.537/1978",
+    "sinonimos": [
+      "CORECON",
+      "Conselhos Regionais de Economia",
+      "Sistema COFECON/CORECON"
+    ],
+    "referencias": [
+      {
+        "titulo": "Lei nº 1.411, de 13 de agosto de 1951: dispõe sobre a profissão de economista",
+        "orgao": "Presidência da República (Planalto)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/1950-1969/l1411.htm"
+      },
+      {
+        "titulo": "Lei nº 6.537, de 19 de junho de 1978: Conselhos Federal e Regionais de Economia",
+        "orgao": "Presidência da República (Planalto)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/L6537.htm"
+      }
+    ],
+    "aprofundamento": {
+      "simples": [
+        "O CORECON é o conselho que cuida da profissão de economista: registra quem pode atuar como economista e fiscaliza esse trabalho. Há um conselho regional para cada área de jurisdição e, junto com o Conselho Federal de Economia (COFECON), eles formam o sistema de conselhos da profissão.",
+        "Ele não é um banco, nem um órgão do governo que define juros ou regula investimentos. O foco dele é a profissão."
+      ],
+      "tecnica": [
+        "[fato] A Lei nº 1.411, de 13 de agosto de 1951, regulamenta a profissão de economista e reserva esse título a quem se formou em Ciências Econômicas. A mesma lei criou os conselhos da profissão; com a redação dada pela Lei nº 6.021/1974, eles se chamam Conselho Federal de Economia e Conselhos Regionais de Economia.",
+        "[fato] Pelo art. 10 da Lei nº 1.411/1951, cabe aos Conselhos Regionais organizar e manter o registro profissional dos economistas, fiscalizar a profissão, expedir as carteiras profissionais e aplicar penalidades. Pela mesma lei, só pode exercer a profissão quem tem registro, e o exercício sem registro é ilegal.",
+        "[fato] A Lei nº 6.537/1978 define o Conselho Federal e os Conselhos Regionais de Economia como autarquias, com personalidade jurídica de direito público e autonomia administrativa e financeira.",
+        "[interpretação] O CORECON não faz parte do Sistema Financeiro Nacional e não é um sindicato: é um conselho de fiscalização profissional, como os de outras profissões regulamentadas."
+      ]
+    }
+  },
+  {
+    "termo": "Conselho Regional de Economia da Paraíba (CORECON-PB)",
+    "tema": "Profissão de economista",
+    "subtema": "Conselhos profissionais",
+    "nivel": "Básico",
+    "definicao": "Conselho Regional de Economia com jurisdição na Paraíba, instalado em João Pessoa. Registra e fiscaliza os economistas que atuam no estado e trabalha pela representação e valorização da profissão.",
+    "exemplo": "Uma estudante de Economia da UFPB que, depois de formada, for trabalhar como economista na Paraíba faz o seu registro profissional no CORECON-PB.",
+    "importa": "É o conselho da profissão mais próximo de quem estuda Economia na Paraíba. Foi também o CORECON-PB que apresentou a demanda que deu origem a este projeto: um glossário econômico de fácil entendimento. O conteúdo do site, porém, é da equipe e não tem aprovação nem chancela do Conselho.",
+    "relacionados": [
+      "Conselho Regional de Economia (CORECON)"
+    ],
+    "fonte": "Lei nº 1.411/1951; Paraíba Business (28/09/2026)",
+    "sinonimos": [
+      "CORECON-PB",
+      "CORECON Paraíba"
+    ],
+    "referencias": [
+      {
+        "titulo": "Lei nº 1.411, de 13 de agosto de 1951: dispõe sobre a profissão de economista",
+        "orgao": "Presidência da República (Planalto)",
+        "url": "https://www.planalto.gov.br/ccivil_03/leis/1950-1969/l1411.htm"
+      },
+      {
+        "titulo": "CORECON-PB completa 46 anos e celebra uma história construída junto com a economia paraibana (28/09/2026)",
+        "orgao": "Paraíba Business (imprensa)",
+        "url": "https://paraibabusiness.com.br/corecon-pb-completa-46-anos-e-celebra-uma-historia-construida-junto-com-a-economia-paraibana/"
+      }
+    ],
+    "aprofundamento": {
+      "simples": [
+        "O CORECON-PB é o conselho de economia da Paraíba. Ele cuida do registro dos economistas do estado, fiscaliza o exercício da profissão e representa e valoriza a categoria."
+      ],
+      "tecnica": [
+        "[fato] A instalação do CORECON-PB em João Pessoa foi autorizada em 26 de setembro de 1980, por deliberação do Conselho Federal de Economia. Antes disso, a Paraíba ficava na jurisdição do Conselho Regional de Pernambuco. (Fonte: reportagem da Paraíba Business de 28/09/2026 sobre os 46 anos do Conselho.)",
+        "[fato] Como os demais Conselhos Regionais, segue a Lei nº 1.411/1951: mantém o registro dos economistas, expede as carteiras profissionais, fiscaliza a profissão e aplica penalidades."
+      ],
+      "pratica": [
+        "[fato] Este site nasceu de uma demanda apresentada pelo CORECON-PB a estudantes de Ciências Econômicas da UFPB, na disciplina Técnicas de Pesquisa e Análise Econômica II. Os textos, os simuladores e a pesquisa são de autoria da equipe. O site não é material oficial do CORECON-PB e não tem aprovação, certificação ou chancela do Conselho."
+      ]
+    }
+  },
+  {
     "termo": "Consumo das famílias",
     "tema": "Macroeconomia",
     "subtema": "Atividade econômica",
