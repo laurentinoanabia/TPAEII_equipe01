@@ -945,7 +945,7 @@ const D = { verbetes: [], porSlug: new Map(), trilhas: [], quiz: [], indicadores
 
 // Ordem de apresentação das categorias (temas). Temas novos entram no fim, em ordem alfabética.
 const ORDEM_TEMAS = ['Planejamento financeiro', 'Crédito e dívidas', 'Inflação', 'Juros e política monetária',
-  'Macroeconomia', 'Microeconomia', 'Sistema financeiro', 'Investimentos'];
+  'Macroeconomia', 'Microeconomia', 'Sistema financeiro', 'Investimentos', 'Profissão de economista'];
 const NIVEIS = ['Básico', 'Intermediário', 'Avançado'];
 const classeNivel = (n) => ({ 'Básico': 'basico', 'Intermediário': 'intermediario', 'Avançado': 'avancado' }[n] || '');
 
@@ -2277,6 +2277,7 @@ function paginaConceito(main, id, params) {
 const ICONE_TEMA = {
   'Planejamento financeiro': 'escudo', 'Crédito e dívidas': 'banco', 'Inflação': 'carrinho', 'Juros e política monetária': 'governo',
   'Macroeconomia': 'brasil', 'Microeconomia': 'grafico', 'Sistema financeiro': 'banco', 'Investimentos': 'investidor',
+  'Profissão de economista': 'livro',
 };
 const iconeTema = (t) => ICONE_TEMA[t] || 'livro';
 
@@ -2658,6 +2659,7 @@ function paginaSobre(main, params = new URLSearchParams()) {
     bloco('sobre', 1, 'Sobre o projeto',
       h('p', null, `O ${nome} é uma plataforma de educação econômica e financeira criada por três estudantes de Ciências Econômicas da Universidade Federal da Paraíba (UFPB), como projeto de extensão da disciplina Técnicas de Pesquisa e Análise Econômica II.`),
       h('p', null, 'O projeto nasceu de uma demanda apresentada pelo Conselho Regional de Economia da Paraíba (CORECON-PB): a necessidade de um glossário econômico de fácil entendimento para quem navega pelo site. A equipe respondeu a essa demanda com dois produtos complementares: esta plataforma, cujo centro é o glossário, e uma pesquisa com estudantes de graduação que orienta quais termos e temas priorizar.'),
+      h('p', null, 'Para saber o que é o Conselho e qual é o seu papel, veja no glossário os verbetes ', h('a', { href: '#/conceito/conselho-regional-de-economia-da-paraiba-corecon-pb' }, 'CORECON-PB'), ' e ', h('a', { href: '#/conceito/conselho-regional-de-economia-corecon' }, 'Conselho Regional de Economia (CORECON)'), '.'),
       h('div', { class: 'bloco-marcado fato' }, h('span', { class: 'marcador' }, 'Autoria e independência'),
         h('p', null, 'Os textos, os simuladores e o código são de autoria da equipe, que responde pela qualidade do que é publicado. O site não é material oficial do CORECON-PB, não usa a sua identidade visual e não tem aprovação, certificação ou chancela do Conselho, de órgãos públicos, de empresas ou de instituições financeiras. Banco Central, IBGE, CVM, B3, Tesouro Nacional e outras instituições aparecem apenas como fontes de dados, normas e estatísticas.')),
       h('h3', null, 'Para quem é'),
