@@ -2911,7 +2911,7 @@ function paginaPesquisa(main) {
       cartaoPainel('A família tem reserva?', 'Percentual de todos os respondentes, segundo o relato do estudante.', barrasPesquisa(fa.reserva)),
       cartaoPainel('A família controla o orçamento?', 'Percentual de todos os respondentes, segundo o relato do estudante.', barrasPesquisa(fa.orcamento))),
 
-    achado(4, 'Cursar Economia não está associado a mais acertos, mas a mais autoconfiança',
+    achado(4, 'Não detectamos diferença de acertos entre Economia e os demais cursos, mas sim de autoconfiança',
       `A nota média é praticamente igual entre Ciências Econômicas e os demais cursos (${P.curso.map(c => num(c.escore, 2)).join(' × ')} de 4). Quem cursa Economia se avalia melhor (${P.curso.map(c => num(c.autoavaliacao, 2)).join(' × ')}, numa escala de 1 a 5) e acerta mais a pergunta sobre onde guardar a reserva.`,
       'A amostra de Economia concentra calouros, e os demais cursos são heterogêneos e foram agrupados. A diferença de autoconfiança não autoriza dizer que o curso a provoca.',
       cartaoPainel('Ciências Econômicas × demais cursos', null,
