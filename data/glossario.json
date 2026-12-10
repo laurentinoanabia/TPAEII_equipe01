@@ -914,7 +914,7 @@
         "internacional": "Investidores estrangeiros comparam as decisões do Copom com as do Fed e de outros bancos centrais."
       },
       "exemplos": [
-        "[fato] Na reunião de 4 de novembro de 2026, o Copom manteve a Selic em 13,75% ao ano, por unanimidade, interrompendo uma sequência de cortes. Para a data e o valor mais recentes, veja o painel de indicadores e o site do Banco Central.",
+        "[fato] Na reunião de 4 de novembro de 2026, o Copom manteve a Selic em 13,75% ao ano, por unanimidade, interrompendo uma sequência de cortes. Na reunião de 9 de dezembro de 2026, a última do ano, manteve de novo os 13,75%, também por unanimidade. Para a data e o valor mais recentes, veja o painel de indicadores e o site do Banco Central.",
         "[exemplo] Se o Copom corta a Selic de 13,75% para 13,50%, um CDB de 100% do CDI passa a render um pouco menos, e novos empréstimos pós-fixados ficam um pouco mais baratos."
       ],
       "relacoes": [
@@ -1826,7 +1826,7 @@
         "url": "https://www.bcb.gov.br/estatisticas/txjuros"
       },
       {
-        "titulo": "CNC. Pesquisa de Endividamento e Inadimplência do Consumidor (Peic), outubro de 2026 (divulgada em 05/11/2026)",
+        "titulo": "CNC. Pesquisa de Endividamento e Inadimplência do Consumidor (Peic), novembro de 2026 (divulgada em 09/12/2026)",
         "orgao": "Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC)"
       },
       {
@@ -1849,7 +1849,7 @@
         "É importante distinguir endividamento de inadimplência: endividado é quem tem dívidas; inadimplente é quem está com pagamentos em atraso. Já o superendividamento, definido no Código de Defesa do Consumidor pela Lei nº 14.181/2021, é a impossibilidade manifesta de pagar o conjunto das dívidas de consumo sem comprometer o mínimo existencial (veja o verbete próprio)."
       ],
       "pratica": [
-        "[fato] Segundo a Peic, da CNC, 81,6% das famílias brasileiras tinham alguma dívida em outubro de 2026 (cartão de crédito, cheque especial, carnê, crediário, empréstimos ou financiamentos), e 29,3% estavam com contas ou dívidas em atraso.",
+        "[fato] Segundo a Peic, da CNC, 81,8% das famílias brasileiras tinham alguma dívida em novembro de 2026 (cartão de crédito, cheque especial, carnê, crediário, empréstimos ou financiamentos), e 29,2% estavam com contas ou dívidas em atraso.",
         "Para sair de uma dívida cara: liste todas as dívidas com saldo, taxa de juros e CET; priorize as de juros mais altos; tente trocar dívida cara por barata (por exemplo, rotativo por um empréstimo pessoal ou consignado com CET menor); e renegocie diretamente com o credor ou em mutirões e programas oficiais de renegociação.",
         "Pagar só o mínimo do cartão mantém a dívida no rotativo, uma das linhas de crédito mais caras do mercado."
       ],
@@ -2379,12 +2379,12 @@
         "url": "https://www.bcb.gov.br/cidadaniafinanceira"
       },
       {
-        "titulo": "Serasa. 5 em cada 10 brasileiros adultos estão inadimplentes no Brasil (dados de abril de 2026)",
+        "titulo": "Serasa. Mapa da Inadimplência e Renegociação de Dívidas no Brasil (dados de setembro de 2026)",
         "orgao": "Serasa",
-        "url": "https://www.serasa.com.br/imprensa/5-em-cada-10-brasileiros-adultos-estao-inadimplentes-no-brasil-aponta-serasa/"
+        "url": "https://www.serasa.com.br/limpa-nome-online/blog/mapa-da-inadimplencia-e-renogociacao-de-dividas-no-brasil/"
       },
       {
-        "titulo": "CNC. Pesquisa de Endividamento e Inadimplência do Consumidor (Peic), outubro de 2026 (divulgada em 05/11/2026)",
+        "titulo": "CNC. Pesquisa de Endividamento e Inadimplência do Consumidor (Peic), novembro de 2026 (divulgada em 09/12/2026)",
         "orgao": "Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC)"
       },
       {
@@ -2405,8 +2405,8 @@
         "Muitas vezes a inadimplência começa com um imprevisto (desemprego, doença) em quem não tinha reserva, ou com parcelas que já não cabiam no orçamento."
       ],
       "pratica": [
-        "[fato] Segundo a Serasa, em abril de 2026 havia 83,3 milhões de pessoas inadimplentes no país, cerca de 50,8% da população adulta, com 342 milhões de dívidas negativadas e valor médio de R$ 6.814,39 por pessoa.",
-        "[fato] Segundo a Peic, da CNC, 81,6% das famílias brasileiras tinham alguma dívida em outubro de 2026 (cartão de crédito, cheque especial, carnê, crediário, empréstimos ou financiamentos), e 29,3% estavam com contas ou dívidas em atraso.",
+        "[fato] Segundo a Serasa, em setembro de 2026 havia 84,2 milhões de pessoas inadimplentes no país, cerca de 51,1% da população adulta, com valor médio devido de R$ 7.093,83 por pessoa.",
+        "[fato] Segundo a Peic, da CNC, 81,8% das famílias brasileiras tinham alguma dívida em novembro de 2026 (cartão de crédito, cheque especial, carnê, crediário, empréstimos ou financiamentos), e 29,2% estavam com contas ou dívidas em atraso.",
         "Ao atrasar: procure o credor antes que a dívida cresça, peça o valor total atualizado e o CET de qualquer acordo, e só aceite parcelas que caibam no orçamento. Acordos que não podem ser cumpridos voltam a virar atraso."
       ],
       "exemplos": [
@@ -5724,7 +5724,7 @@
       "Juros compostos",
       "Spread bancário"
     ],
-    "fonte": "Banco Central do Brasil (Estatísticas monetárias e de crédito, nota de 29/09/2026; taxas de juros por modalidade e instituição); Resolução CMN nº 4.765/2019; Lei nº 14.690/2023, art. 28",
+    "fonte": "Banco Central do Brasil (Estatísticas monetárias e de crédito, nota de 27/11/2026; taxas de juros por modalidade e instituição); Resolução CMN nº 4.765/2019; Lei nº 14.690/2023, art. 28",
     "sinonimos": [
       "Dívida cara",
       "Dívida barata",
@@ -5734,9 +5734,9 @@
     "simulador": "divida",
     "referencias": [
       {
-        "titulo": "Estatísticas monetárias e de crédito – nota para a imprensa de 29/09/2026 (dados de agosto de 2026)",
+        "titulo": "Estatísticas monetárias e de crédito – nota para a imprensa de 27/11/2026 (dados de outubro de 2026)",
         "orgao": "Banco Central do Brasil",
-        "url": "https://www.bcb.gov.br/content/estatisticas/hist_estatisticasmonetariascredito/202609_Texto_de_estatisticas_monetarias_e_de_credito.pdf"
+        "url": "https://www.bcb.gov.br/content/estatisticas/hist_estatisticasmonetariascredito/202611_Texto_de_estatisticas_monetarias_e_de_credito.pdf"
       },
       {
         "titulo": "Taxas de juros de operações de crédito por modalidade e instituição",
@@ -5763,7 +5763,7 @@
       "tecnica": [
         "[fato] O jeito correto de comparar é pelo Custo Efetivo Total (CET), que soma juros, tarifas, seguros e impostos e é informado em taxa ao ano. Comparar só a parcela engana, porque um prazo maior baixa a parcela e aumenta o total pago.",
         "[fato] Nas estatísticas do Banco Central, as linhas com garantia (financiamento imobiliário, que tem o imóvel como garantia, e consignado, com desconto em folha ou no benefício) aparecem com as menores taxas para as famílias. As linhas sem garantia e de uso automático (rotativo do cartão e cheque especial) aparecem com as maiores.",
-        "[fato] Em agosto de 2026, a taxa média do crédito livre às famílias foi de 61,7% ao ano, segundo o Banco Central (nota de 29/09/2026). É uma média de todas as modalidades: as caras ficam muito acima dela e as baratas, abaixo.",
+        "[fato] Em outubro de 2026, a taxa média do crédito livre às famílias foi de 62,6% ao ano, segundo o Banco Central (nota de 27/11/2026). É uma média de todas as modalidades: as caras ficam muito acima dela e as baratas, abaixo.",
         "[interpretação] A diferença de preço vem principalmente do risco: com garantia ou desconto em folha, o banco tem mais chance de receber, e cobra menos. Sem garantia, o banco embute no juro o risco de não receber, e o resultado é um spread bancário maior."
       ],
       "pratica": [
@@ -6081,7 +6081,7 @@
         "url": "https://www.bcb.gov.br/publicacoes/relatorioeconomiabancaria"
       },
       {
-        "titulo": "CNC. Pesquisa de Endividamento e Inadimplência do Consumidor (Peic), outubro de 2026 (divulgada em 05/11/2026)",
+        "titulo": "CNC. Pesquisa de Endividamento e Inadimplência do Consumidor (Peic), novembro de 2026 (divulgada em 09/12/2026)",
         "orgao": "Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC)"
       },
       {
@@ -6105,7 +6105,7 @@
         "O Banco Central acompanha dois indicadores para as famílias: o endividamento (estoque de dívidas em relação à renda de 12 meses) e o comprometimento de renda (pagamentos de juros e amortizações em relação à renda mensal). O segundo mostra a pressão das dívidas sobre o fluxo do mês."
       ],
       "pratica": [
-        "[fato] Na Peic de outubro de 2026, a CNC registrou que 19,3% das famílias tinham mais da metade da renda mensal comprometida com dívidas.",
+        "[fato] Na Peic de novembro de 2026, a CNC registrou que 18,9% das famílias tinham mais da metade da renda mensal comprometida com dívidas.",
         "[interpretação] Não há um limite oficial único para pessoas físicas. Materiais de educação financeira costumam tratar comprometimentos altos como sinal de alerta, porque deixam pouco espaço para imprevistos e para a reserva."
       ]
     }

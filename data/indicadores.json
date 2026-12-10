@@ -1,13 +1,13 @@
 {
   "_leia_me": "Faixa de indicadores do site. Atualize à mão, com fonte e data. Depois de \"revisar_a_partir_de\", o site mostra o \"aviso_revisao\" até alguém conferir os valores, mudar atualizado_em e a data de revisão.",
-  "atualizado_em": "10/11/2026",
-  "nota": "Selic e meta de inflação: comunicado do Copom (Banco Central). IPCA-15: IBGE. Famílias endividadas: Peic/CNC, divulgada em 05/11/2026. Valores conferidos em 10/11/2026 e 25/11/2026. Indicadores mudam: confira sempre a fonte original.",
+  "atualizado_em": "10/12/2026",
+  "nota": "Selic e meta de inflação: comunicado do Copom (Banco Central), decisão de 09/12/2026. IPCA: IBGE (o IPCA de novembro sai em 11/12/2026). Famílias endividadas: Peic/CNC de novembro, divulgada em 09/12/2026. Valores conferidos em 10/12/2026. Indicadores mudam: confira sempre a fonte original.",
   "itens": [
     {
       "nome": "Meta da taxa Selic",
       "curto": "SELIC",
       "valor": "13,75% a.a.",
-      "referencia": "decisão do Copom de 04/11/2026",
+      "referencia": "decisão do Copom de 09/12/2026 (mantida)",
       "fonte": "Banco Central do Brasil",
       "conceito": "Taxa Selic"
     },
@@ -20,30 +20,30 @@
       "conceito": "Regime de metas para a inflação"
     },
     {
-      "nome": "IPCA-15 em 12 meses (prévia da inflação)",
-      "curto": "IPCA-15 12M",
-      "valor": "4,62%",
-      "referencia": "até out/2026, divulgado em 23/10/2026",
+      "nome": "IPCA em 12 meses (inflação oficial)",
+      "curto": "IPCA 12M",
+      "valor": "4,63%",
+      "referencia": "acumulado até out/2026",
       "fonte": "IBGE",
       "conceito": "IPCA"
     },
     {
       "nome": "Famílias endividadas",
       "curto": "ENDIVID.",
-      "valor": "81,6%",
-      "referencia": "out/2026; 29,3% com contas em atraso",
+      "valor": "81,8%",
+      "referencia": "nov/2026; 29,2% com contas em atraso",
       "fonte": "CNC (Peic)",
       "conceito": "Endividamento"
     },
     {
       "nome": "Próxima reunião do Copom",
       "curto": "COPOM",
-      "valor": "8 e 9/12",
-      "referencia": "última reunião de 2026",
+      "valor": "26 e 27/1",
+      "referencia": "primeira reunião de 2027",
       "fonte": "Banco Central do Brasil",
       "conceito": "Copom"
     }
   ],
-  "revisar_a_partir_de": "2026-12-09",
-  "aviso_revisao": "O Copom se reuniu em 8 e 9/12/2026. A Selic mostrada é a da decisão de 04/11/2026 e pode ter mudado: confira o valor atual no site do Banco Central."
+  "revisar_a_partir_de": "2027-01-27",
+  "aviso_revisao": "O Copom se reúne em 26 e 27/01/2027. A Selic mostrada é a da decisão de 09/12/2026 e pode ter mudado: confira o valor atual no site do Banco Central."
 }
