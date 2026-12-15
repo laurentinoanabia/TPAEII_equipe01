@@ -1606,7 +1606,7 @@
       "Valuation",
       "FIIs"
     ],
-    "fonte": "Lei nº 6.404/1976; CVM; Receita Federal",
+    "fonte": "Lei nº 6.404/1976; Lei nº 15.270/2025; CVM; Receita Federal",
     "sinonimos": [
       "Proventos",
       "Juros sobre capital próprio",
@@ -1620,6 +1620,11 @@
         "titulo": "Lei nº 6.404/1976 (Lei das Sociedades por Ações)",
         "orgao": "Planalto",
         "url": "https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm"
+      },
+      {
+        "titulo": "Lei nº 15.270/2025 (redução do IR e tributação mínima de altas rendas)",
+        "orgao": "Planalto",
+        "url": "https://planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15270.htm"
       },
       {
         "titulo": "Portal do Investidor",
@@ -1646,7 +1651,7 @@
     ],
     "aprofundamento": {
       "tecnica": [
-        "[fato] A Lei das S.A. prevê um dividendo mínimo obrigatório, definido no estatuto; quando o estatuto é omisso, ele corresponde à metade do lucro líquido ajustado. Muitas empresas adotam 25%. Também existem os juros sobre capital próprio (JCP), outra forma de distribuir resultados, com tratamento tributário diferente. Regras de imposto mudam: confira a regra vigente na Receita Federal antes de decidir."
+        "[fato] A Lei das S.A. prevê um dividendo mínimo obrigatório, definido no estatuto; quando o estatuto é omisso, ele corresponde à metade do lucro líquido ajustado. Muitas empresas adotam 25%. Também existem os juros sobre capital próprio (JCP), outra forma de distribuir resultados, com tratamento tributário diferente. [fato] Desde janeiro de 2026, quando uma mesma empresa paga a uma mesma pessoa física mais de R$ 50 mil em lucros e dividendos no mês, ela retém 10% de imposto de renda na fonte (Lei nº 15.270/2025). Regras de imposto mudam: confira a regra vigente na Receita Federal antes de decidir."
       ]
     }
   },
@@ -2379,7 +2384,7 @@
         "url": "https://www.bcb.gov.br/cidadaniafinanceira"
       },
       {
-        "titulo": "Serasa. Mapa da Inadimplência e Renegociação de Dívidas no Brasil (dados de setembro de 2026)",
+        "titulo": "Serasa. Mapa da Inadimplência e Renegociação de Dívidas no Brasil (dados de outubro de 2026)",
         "orgao": "Serasa",
         "url": "https://www.serasa.com.br/limpa-nome-online/blog/mapa-da-inadimplencia-e-renogociacao-de-dividas-no-brasil/"
       },
@@ -2405,7 +2410,7 @@
         "Muitas vezes a inadimplência começa com um imprevisto (desemprego, doença) em quem não tinha reserva, ou com parcelas que já não cabiam no orçamento."
       ],
       "pratica": [
-        "[fato] Segundo a Serasa, em setembro de 2026 havia 84,2 milhões de pessoas inadimplentes no país, cerca de 51,1% da população adulta, com valor médio devido de R$ 7.093,83 por pessoa.",
+        "[fato] Segundo a Serasa, em outubro de 2026 havia 84,6 milhões de pessoas inadimplentes no país.",
         "[fato] Segundo a Peic, da CNC, 81,8% das famílias brasileiras tinham alguma dívida em novembro de 2026 (cartão de crédito, cheque especial, carnê, crediário, empréstimos ou financiamentos), e 29,2% estavam com contas ou dívidas em atraso.",
         "Ao atrasar: procure o credor antes que a dívida cresça, peça o valor total atualizado e o CET de qualquer acordo, e só aceite parcelas que caibam no orçamento. Acordos que não podem ser cumpridos voltam a virar atraso."
       ],
@@ -3428,6 +3433,11 @@
         "titulo": "Portal do Investidor",
         "orgao": "CVM",
         "url": "https://www.gov.br/investidor"
+      },
+      {
+        "titulo": "IR de 5% para LCI e LCA nas emissões de 2027 (aprovação do PL nº 6.155/2026 no Congresso, 11/12/2026)",
+        "orgao": "SpaceMoney",
+        "url": "https://www.spacemoney.com.br/investimentos/renda-fixa/ir-5-por-cento-lci-lca-emissoes-2027"
       }
     ],
     "formulas": [
@@ -3439,7 +3449,7 @@
     ],
     "aprofundamento": {
       "tecnica": [
-        "[fato] O Conselho Monetário Nacional define prazos mínimos de carência para LCI e LCA, que foram alongados em 2024; por isso elas não servem para a reserva de emergência antes da carência. Regras de imposto mudam: confira a regra vigente na Receita Federal antes de decidir."
+        "[fato] O Conselho Monetário Nacional define prazos mínimos de carência para LCI e LCA, que foram alongados em 2024; por isso elas não servem para a reserva de emergência antes da carência. [fato] Em dezembro de 2026, o Congresso aprovou imposto de renda de 5% para LCI e LCA emitidas a partir de 1º de janeiro de 2027; as emitidas e pagas pelo investidor até 31/12/2026 continuam isentas. Em 15/12/2026 o texto (PL nº 6.155/2026) ainda aguardava sanção presidencial. Regras de imposto mudam: confira a regra vigente na Receita Federal antes de decidir."
       ]
     }
   },
@@ -5043,7 +5053,7 @@
     "subtema": "Setor externo",
     "nivel": "Básico",
     "definicao": "Preço de uma moeda estrangeira em moeda nacional: quantos reais custa um dólar, um euro ou um peso.",
-    "exemplo": "Se o dólar passa de R$ 5,00 para R$ 5,50, o real se desvalorizou 10% em relação ao dólar.",
+    "exemplo": "Se o dólar passa de R$ 5,00 para R$ 5,50, ele fica 10% mais caro, e o real perde cerca de 9% do seu valor em relação a ele.",
     "importa": "Afeta o preço de importados e da gasolina, a inflação, as exportações e viagens ao exterior.",
     "relacionados": [
       "Dólar",
@@ -5126,7 +5136,7 @@
         "internacional": "Moedas de países emergentes tendem a se desvalorizar juntas quando o dólar se fortalece globalmente."
       },
       "exemplos": [
-        "[exemplo] Um produto de US$ 100 com 60% de custos locais (frete, tributos, margem) custa R$ 800 com dólar a R$ 5,00 e R$ 880 com dólar a R$ 5,50.",
+        "[exemplo] Um produto importado de US$ 100 tem R$ 300 de custos locais (frete e margem). Com dólar a R$ 5,00, custa R$ 800; a R$ 5,50, custa R$ 850: o preço sobe 6,25%, menos que os 10% do dólar.",
         "[exemplo] Um exportador que vende US$ 20.000 por mês e tem R$ 80.000 de custos lucra R$ 20.000 com dólar a R$ 5,00 e R$ 30.000 com dólar a R$ 5,50.",
         "Veja o efeito no simulador abaixo."
       ],
