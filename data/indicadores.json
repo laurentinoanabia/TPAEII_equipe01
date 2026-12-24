@@ -1,7 +1,7 @@
 {
   "_leia_me": "Faixa de indicadores do site. Atualize à mão, com fonte e data. Depois de \"revisar_a_partir_de\", o site mostra o \"aviso_revisao\" até alguém conferir os valores, mudar atualizado_em e a data de revisão.",
-  "atualizado_em": "10/12/2026",
-  "nota": "Selic e meta de inflação: comunicado do Copom (Banco Central), decisão de 09/12/2026. IPCA: IBGE (o IPCA de novembro sai em 11/12/2026). Famílias endividadas: Peic/CNC de novembro, divulgada em 09/12/2026. Valores conferidos em 10/12/2026. Indicadores mudam: confira sempre a fonte original.",
+  "atualizado_em": "24/12/2026",
+  "nota": "Selic e meta de inflação: comunicado do Copom (Banco Central), decisão de 09/12/2026. IPCA: IBGE, divulgado em 11/12/2026 (o de dezembro sai em 12/01/2027). Famílias endividadas: Peic/CNC de novembro, divulgada em 09/12/2026. Valores conferidos em 24/12/2026. Indicadores mudam: confira sempre a fonte original.",
   "itens": [
     {
       "nome": "Meta da taxa Selic",
@@ -22,8 +22,8 @@
     {
       "nome": "IPCA em 12 meses (inflação oficial)",
       "curto": "IPCA 12M",
-      "valor": "4,63%",
-      "referencia": "acumulado até out/2026",
+      "valor": "4,82%",
+      "referencia": "acumulado até nov/2026",
       "fonte": "IBGE",
       "conceito": "IPCA"
     },
