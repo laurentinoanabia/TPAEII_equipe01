@@ -2384,7 +2384,7 @@
         "url": "https://www.bcb.gov.br/cidadaniafinanceira"
       },
       {
-        "titulo": "Serasa. Mapa da Inadimplência e Renegociação de Dívidas no Brasil (dados de outubro de 2026)",
+        "titulo": "Serasa. Mapa da Inadimplência e Renegociação de Dívidas no Brasil (dados de novembro de 2026)",
         "orgao": "Serasa",
         "url": "https://www.serasa.com.br/limpa-nome-online/blog/mapa-da-inadimplencia-e-renogociacao-de-dividas-no-brasil/"
       },
@@ -2410,7 +2410,7 @@
         "Muitas vezes a inadimplência começa com um imprevisto (desemprego, doença) em quem não tinha reserva, ou com parcelas que já não cabiam no orçamento."
       ],
       "pratica": [
-        "[fato] Segundo a Serasa, em outubro de 2026 havia 84,6 milhões de pessoas inadimplentes no país.",
+        "[fato] Segundo a Serasa, em novembro de 2026 havia 85,3 milhões de pessoas inadimplentes no país, o maior número da série histórica.",
         "[fato] Segundo a Peic, da CNC, 81,8% das famílias brasileiras tinham alguma dívida em novembro de 2026 (cartão de crédito, cheque especial, carnê, crediário, empréstimos ou financiamentos), e 29,2% estavam com contas ou dívidas em atraso.",
         "Ao atrasar: procure o credor antes que a dívida cresça, peça o valor total atualizado e o CET de qualquer acordo, e só aceite parcelas que caibam no orçamento. Acordos que não podem ser cumpridos voltam a virar atraso."
       ],
@@ -3403,15 +3403,15 @@
     "subtema": "Renda fixa",
     "nivel": "Básico",
     "definicao": "Letras de Crédito Imobiliário e do Agronegócio: títulos emitidos por bancos com lastro em créditos imobiliários ou do agronegócio.",
-    "exemplo": "Uma LCA que paga 90% do CDI, isenta de IR, pode render mais, líquido, que um CDB de 105% do CDI tributado.",
-    "importa": "Oferecem isenção de IR para pessoas físicas (pela regra vigente) e garantia do FGC.",
+    "exemplo": "Uma LCA emitida em 2027 que paga 90% do CDI, com IR de 5%, rende cerca de 85,5% do CDI líquido; um CDB de 100% do CDI com IR de 15% rende 85%: os dois ficam praticamente empatados.",
+    "importa": "Para pessoas físicas, as emitidas até 31/12/2026 são isentas de IR; as emitidas a partir de 2027 pagam 5% na fonte (Lei nº 15.588/2026). Têm garantia do FGC.",
     "relacionados": [
       "CDB",
       "CDI",
       "Fundo Garantidor de Créditos (FGC)",
       "Renda fixa"
     ],
-    "fonte": "Banco Central do Brasil; Conselho Monetário Nacional; FGC",
+    "fonte": "Banco Central do Brasil; Conselho Monetário Nacional; FGC; Lei nº 15.588/2026",
     "sinonimos": [
       "LCI",
       "LCA",
@@ -3435,21 +3435,21 @@
         "url": "https://www.gov.br/investidor"
       },
       {
-        "titulo": "IR de 5% para LCI e LCA nas emissões de 2027 (aprovação do PL nº 6.155/2026 no Congresso, 11/12/2026)",
-        "orgao": "SpaceMoney",
-        "url": "https://www.spacemoney.com.br/investimentos/renda-fixa/ir-5-por-cento-lci-lca-emissoes-2027"
+        "titulo": "Sancionada taxação de big techs e de investimentos hoje isentos (Lei nº 15.588/2026), 16/12/2026",
+        "orgao": "Agência Senado",
+        "url": "https://www12.senado.leg.br/noticias/materias/2026/12/16/sancionada-taxacao-de-big-techs-e-de-investimentos-hoje-isentos"
       }
     ],
     "formulas": [
       {
         "nome": "Comparar isento com tributado",
-        "expressao": "Taxa equivalente tributada = Taxa isenta ÷ (1 − alíquota de IR)",
-        "legenda": "Ex.: 90% do CDI isento ≈ 105,9% do CDI com IR de 15%."
+        "expressao": "Taxa equivalente tributada = Taxa líquida da letra ÷ (1 − alíquota de IR do CDB)",
+        "legenda": "Ex.: LCA isenta (emitida até 2026) de 90% do CDI ≈ CDB de 105,9% do CDI com IR de 15%. LCA de 2027 (IR de 5%): 90% × 0,95 = 85,5% líquido ≈ CDB de 100,6% do CDI."
       }
     ],
     "aprofundamento": {
       "tecnica": [
-        "[fato] O Conselho Monetário Nacional define prazos mínimos de carência para LCI e LCA, que foram alongados em 2024; por isso elas não servem para a reserva de emergência antes da carência. [fato] Em dezembro de 2026, o Congresso aprovou imposto de renda de 5% para LCI e LCA emitidas a partir de 1º de janeiro de 2027; as emitidas e pagas pelo investidor até 31/12/2026 continuam isentas. Em 15/12/2026 o texto (PL nº 6.155/2026) ainda aguardava sanção presidencial. Regras de imposto mudam: confira a regra vigente na Receita Federal antes de decidir."
+        "[fato] O Conselho Monetário Nacional define prazos mínimos de carência para LCI e LCA, que foram alongados em 2024; por isso elas não servem para a reserva de emergência antes da carência. [fato] A Lei nº 15.588, de 15 de dezembro de 2026, criou imposto de renda de 5%, retido na fonte, sobre os rendimentos de LCI e LCA de pessoas físicas, para títulos emitidos a partir de 1º de janeiro de 2027; os emitidos e integralizados até 31/12/2026 continuam isentos, mesmo se revendidos depois. Regras de imposto mudam: confira a regra vigente na Receita Federal antes de decidir."
       ]
     }
   },
